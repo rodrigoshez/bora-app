@@ -3,6 +3,7 @@ import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { BridgeTag } from '@/components/exercises/shared';
 import { Mascot } from '@/components/Mascot';
+import { SayText } from '@/components/Pronunciation';
 import { units } from '@/content';
 import { normalize, personalize } from '@/engine/text';
 import { speak } from '@/lib/speech';
@@ -23,7 +24,7 @@ export default function Phrases() {
         items: u.lessons
           .flatMap((l) => l.items)
           .filter((it) => state.cards[it.id])
-          .map((it) => ({ ...it, pt: personalize(it.pt, state.profile), es: personalize(it.es, state.profile), note: it.note && personalize(it.note, state.profile) }))
+          .map((it) => ({ ...it, pt: personalize(it.pt, state.profile), es: personalize(it.es, state.profile), note: it.note && personalize(it.note, state.profile), say: it.say && personalize(it.say, state.profile) }))
           .filter((it) => !query || normalize(`${it.pt} ${it.es}`, { accents: false }).includes(query)),
       }))
       .filter((g) => g.items.length);
@@ -61,6 +62,7 @@ export default function Phrases() {
                   <View style={{ flex: 1 }}>
                     <Text style={styles.pt}>{it.pt}</Text>
                     <Text style={styles.es}>{it.es}</Text>
+                    {it.say ? <SayText say={`🗣️ ${it.say}`} size={14} /> : null}
                   </View>
                 </View>
                 {open === it.id && it.note ? (

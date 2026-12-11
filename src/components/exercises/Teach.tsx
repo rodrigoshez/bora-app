@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import type { Item, Step } from '@/content/types';
 import { speak } from '@/lib/speech';
 import { colors, radius, fonts } from '@/theme';
+import { Pronunciation } from '../Pronunciation';
 import { SpeakButton } from '../SpeakButton';
 import { BridgeTag, bridgeInfo, type ExerciseProps } from './shared';
 
@@ -29,6 +30,7 @@ export function Teach({ step, onReady }: ExerciseProps<{ kind: 'teach'; item: It
           <SpeakButton text={item.pt} speed="slow" label="Escuchar lento" />
           <Text style={styles.slowText}>Escuchar lento</Text>
         </View>
+        {item.say ? <Pronunciation say={item.say} /> : null}
       </View>
       {item.note ? (
         <View style={[styles.note, { backgroundColor: item.bridge ? bridgeInfo[item.bridge].soft : colors.yellowSoft }]}>
