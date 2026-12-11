@@ -1,0 +1,190 @@
+import { router } from 'expo-router';
+import { useState } from 'react';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { Button } from '@/components/Button';
+import { Option } from '@/components/exercises/shared';
+import { Mascot } from '@/components/Mascot';
+import { ProgressBar } from '@/components/ProgressBar';
+import { lessons, units } from '@/content';
+import { lastWeek, stats } from '@/engine/progress';
+import { resetAll, update, useAppState } from '@/lib/store';
+import { colors, radius } from '@/theme';
+
+const WEEKDAYS = ['D', 'L', 'M', 'M', 'J', 'V', 'S'];
+
+export default function Profile() {
+  const state = useAppState();
+  const s = stats(state);
+  const week = lastWeek(state);
+  const maxMin = Math.max(state.profile.goal, ...week.map((d) => d.minutes));
+  const [confirmReset, setConfirmReset] = useState(false);
+
+  const a1Done = lessons.filter((l) => state.completed[l.id]).length;
+  const achievements = [
+    { emoji: '👣', title: 'Primer paso', desc: 'Completa tu primera lección', got: s.lessons >= 1 },
+    { emoji: '👋', title: 'Ya me presento', desc: 'Termina la unidad 1', got: units[0].lessons.every((l) => state.completed[l.id]) },
+    { emoji: '🔥', title: 'Semana de fuego', desc: 'Racha de 7 días', got: state.streak.best >= 7 },
+    { emoji: '📚', title: '50 palabras', desc: 'Aprende 50 palabras o frases', got: s.words >= 50 },
+    { emoji: '🧠', title: 'Memoria de tucán', desc: 'Domina 20 palabras', got: s.mastered >= 20 },
+    { emoji: '⏱️', title: '10 horas', desc: 'Estudia 600 minutos en total', got: s.totalMinutes >= 600 },
+    { emoji: '🏆', title: 'Misionero', desc: 'Completa 3 misiones', got: lessons.filter((l) => l.mission && state.completed[l.id]).length >= 3 },
+    { emoji: '🗓️', title: 'Un mes seguido', desc: 'Racha de 30 días', got: state.streak.best >= 30 },
+  ];
+
+  return (
+    <SafeAreaView style={styles.screen} edges={['top']}>
+      <ScrollView contentContainerStyle={styles.content}>
+        <View style={styles.hero}>
+          <Mascot size={110} mood="happy" />
+          <View style={{ flex: 1 }}>
+            <Text style={styles.name}>{state.profile.name || 'Tú'}</Text>
+            <Text style={styles.sub}>Aprendiendo portugués de Brasil 🇧🇷</Text>
+          </View>
+        </View>
+
+        <View style={styles.card}>
+          <Text style={styles.h3}>Tu avance en A1 (meta: B1)</Text>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+            <Text style={styles.level}>A1</Text>
+            <ProgressBar value={a1Done / lessons.length} />
+            <Text style={styles.levelNext}>{Math.round((a1Done / lessons.length) * 100)}%</Text>
+          </View>
+          <Text style={styles.small}>
+            {a1Done} de {lessons.length} lecciones disponibles
+          </Text>
+        </View>
+
+        <View style={styles.grid}>
+          <Stat emoji="🔥" value={s.streak} label="Racha" />
+          <Stat emoji="🏅" value={state.streak.best} label="Mejor racha" />
+          <Stat emoji="⭐" value={state.xp} label="XP total" />
+          <Stat emoji="⏱️" value={s.totalMinutes} label="Minutos" />
+          <Stat emoji="📚" value={s.words} label="Palabras" />
+          <Stat emoji="🧠" value={s.mastered} label="Dominadas" />
+        </View>
+
+        <View style={styles.card}>
+          <Text style={styles.h3}>Esta semana</Text>
+          <View style={styles.chart}>
+            {week.map((d) => {
+              const [y, m, day] = d.day.split('-').map(Number);
+              const wd = new Date(y, m - 1, day).getDay();
+              const met = d.minutes >= state.profile.goal;
+              return (
+                <View key={d.day} style={styles.barCol}>
+                  <Text style={styles.barValue}>{d.minutes ? Math.round(d.minutes) : ''}</Text>
+                  <View style={styles.barTrack}>
+                    <View style={[styles.bar, { height: `${(d.minutes / maxMin) * 100}%`, backgroundColor: met ? colors.green : colors.yellow }]} />
+                  </View>
+                  <Text style={styles.barLabel}>{WEEKDAYS[wd]}</Text>
+                </View>
+              );
+            })}
+          </View>
+          <Text style={styles.small}>Meta: {state.profile.goal} min al día · verde = meta cumplida</Text>
+        </View>
+
+        <Text style={styles.h2}>Logros</Text>
+        <View style={styles.badges}>
+          {achievements.map((a) => (
+            <View key={a.title} style={[styles.badge, !a.got && { opacity: 0.4 }]}>
+              <Text style={{ fontSize: 30 }}>{a.got ? a.emoji : '🔒'}</Text>
+              <Text style={styles.badgeTitle}>{a.title}</Text>
+              <Text style={styles.badgeDesc}>{a.desc}</Text>
+            </View>
+          ))}
+        </View>
+
+        <Text style={styles.h2}>Ajustes</Text>
+        <View style={styles.card}>
+          <Text style={styles.h3}>¿Cómo agradeces?</Text>
+          <View style={styles.row2}>
+            {(['m', 'f'] as const).map((g) => (
+              <View key={g} style={{ flex: 1 }}>
+                <Option
+                  label={g === 'm' ? 'Obrigado' : 'Obrigada'}
+                  state={state.profile.gender === g ? 'selected' : 'idle'}
+                  onPress={() => update((st) => ({ ...st, profile: { ...st.profile, gender: g } }))}
+                />
+              </View>
+            ))}
+          </View>
+          <Text style={styles.h3}>Meta diaria</Text>
+          <View style={styles.row2}>
+            {[15, 30, 45, 60].map((g) => (
+              <View key={g} style={{ flex: 1 }}>
+                <Option label={`${g}`} sub="min" state={state.profile.goal === g ? 'selected' : 'idle'} onPress={() => update((st) => ({ ...st, profile: { ...st.profile, goal: g } }))} />
+              </View>
+            ))}
+          </View>
+        </View>
+
+        <View style={[styles.card, { backgroundColor: colors.blueSoft, borderColor: colors.blueSoft }]}>
+          <Text style={styles.h3}>🎧 Consejo: mejora la voz</Text>
+          <Text style={styles.body}>
+            En tu iPhone ve a Ajustes → Accesibilidad → Contenido leído → Voces → Português (Brasil) y descarga una voz “Mejorada” (por ejemplo Luciana). Bora! la usará
+            automáticamente y sonará mucho más natural.
+          </Text>
+        </View>
+
+        {confirmReset ? (
+          <View style={[styles.card, { borderColor: colors.orange }]}>
+            <Text style={styles.body}>¿Seguro? Se borra todo tu progreso de este teléfono.</Text>
+            <Button
+              title="Sí, borrar todo"
+              variant="danger"
+              onPress={() => {
+                resetAll();
+                router.replace('/onboarding');
+              }}
+            />
+            <Button title="Cancelar" variant="ghost" onPress={() => setConfirmReset(false)} />
+          </View>
+        ) : (
+          <Button title="Reiniciar progreso" variant="ghost" onPress={() => setConfirmReset(true)} />
+        )}
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
+
+function Stat({ emoji, value, label }: { emoji: string; value: number; label: string }) {
+  return (
+    <View style={styles.stat}>
+      <Text style={{ fontSize: 22 }}>{emoji}</Text>
+      <Text style={styles.statValue}>{value}</Text>
+      <Text style={styles.statLabel}>{label}</Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, backgroundColor: colors.bg },
+  content: { padding: 20, gap: 16, paddingBottom: 60 },
+  hero: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  name: { fontSize: 28, fontWeight: '900', color: colors.ink },
+  sub: { fontSize: 15, fontWeight: '600', color: colors.inkSoft },
+  card: { backgroundColor: '#fff', borderRadius: radius.lg, borderWidth: 2, borderColor: colors.line, padding: 16, gap: 10 },
+  h2: { fontSize: 20, fontWeight: '900', color: colors.ink, marginTop: 4 },
+  h3: { fontSize: 16, fontWeight: '900', color: colors.ink },
+  body: { fontSize: 15, fontWeight: '600', color: colors.ink, lineHeight: 21 },
+  small: { fontSize: 13, fontWeight: '600', color: colors.inkSoft },
+  level: { fontSize: 18, fontWeight: '900', color: colors.green },
+  levelNext: { fontSize: 15, fontWeight: '900', color: colors.inkSoft },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
+  stat: { width: '31%', flexGrow: 1, backgroundColor: '#fff', borderRadius: radius.md, borderWidth: 2, borderColor: colors.line, padding: 10, alignItems: 'center' },
+  statValue: { fontSize: 22, fontWeight: '900', color: colors.ink },
+  statLabel: { fontSize: 12, fontWeight: '700', color: colors.inkSoft },
+  chart: { flexDirection: 'row', height: 130, gap: 8, alignItems: 'flex-end' },
+  barCol: { flex: 1, alignItems: 'center', height: '100%' },
+  barValue: { fontSize: 11, fontWeight: '800', color: colors.inkSoft, height: 16 },
+  barTrack: { flex: 1, width: '70%', justifyContent: 'flex-end', backgroundColor: '#F4EFE5', borderRadius: 6, overflow: 'hidden' },
+  bar: { width: '100%', borderRadius: 6 },
+  barLabel: { fontSize: 12, fontWeight: '800', color: colors.inkSoft, marginTop: 4 },
+  badges: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
+  badge: { width: '47%', flexGrow: 1, backgroundColor: '#fff', borderRadius: radius.md, borderWidth: 2, borderColor: colors.line, padding: 12, alignItems: 'center', gap: 2 },
+  badgeTitle: { fontSize: 14, fontWeight: '900', color: colors.ink, textAlign: 'center' },
+  badgeDesc: { fontSize: 12, fontWeight: '600', color: colors.inkSoft, textAlign: 'center' },
+  row2: { flexDirection: 'row', gap: 8 },
+});
