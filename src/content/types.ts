@@ -22,6 +22,8 @@ export type Item = {
   /** Nota corta que aparece al presentar la palabra. */
   note?: string;
   bridge?: Bridge;
+  /** Pronunciación escrita "a la mexicana" (p. ej. "o-bri-GA-du"). Ver content/pronunciation.ts. */
+  say?: string;
 };
 
 export type Example = { pt: string; es: string };

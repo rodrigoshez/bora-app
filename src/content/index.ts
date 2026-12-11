@@ -3,6 +3,7 @@ import { u02 } from './a1/u02-trabalho.ts';
 import { u03 } from './a1/u03-numeros.ts';
 import { u04 } from './a1/u04-cafe.ts';
 import { u05 } from './a1/u05-dia.ts';
+import { pronunciation } from './pronunciation.ts';
 import type { Item, Lesson, Unit } from './types';
 
 export const units: Unit[] = [u01, u02, u03, u04, u05];
@@ -16,6 +17,9 @@ export const upcoming = [
 ];
 
 export const lessons: Lesson[] = units.flatMap((u) => u.lessons);
+
+// Cada palabra lleva su pronunciación escrita (se mantiene en un archivo aparte).
+for (const l of lessons) for (const it of l.items) it.say ??= pronunciation[it.id];
 
 const lessonIndex = new Map(lessons.map((l, i) => [l.id, i]));
 const unitOfLesson = new Map(units.flatMap((u) => u.lessons.map((l) => [l.id, u] as const)));

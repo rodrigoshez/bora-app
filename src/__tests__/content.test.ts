@@ -46,3 +46,13 @@ test('la personalización no deja marcas sin resolver', () => {
     assert.equal(left, null, `marcas sin resolver: ${left}`);
   }
 });
+
+test('cada palabra trae su pronunciación escrita', () => {
+  for (const l of lessons) {
+    for (const it of l.items) {
+      assert.ok(it.say && it.say.trim(), `falta pronunciación para ${it.id}`);
+      const gendered = /\{[^}]*\|[^}]*\}/;
+      if (gendered.test(it.pt)) assert.match(it.say, gendered, `${it.id}: la pronunciación debe variar por género`);
+    }
+  }
+});
