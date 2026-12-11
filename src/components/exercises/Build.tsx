@@ -3,7 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import type { Step } from '@/content/types';
 import { check, shuffle } from '@/engine/text';
 import { speak } from '@/lib/speech';
-import { colors } from '@/theme';
+import { colors, fonts } from '@/theme';
 import { SpeakButton } from '../SpeakButton';
 import { Chip, Prompt, type ExerciseProps } from './shared';
 
@@ -67,7 +67,7 @@ export function Build({ step, onReady, locked }: ExerciseProps<BuildStep>) {
 }
 
 const styles = StyleSheet.create({
-  es: { fontSize: 22, fontWeight: '700', color: colors.ink, marginBottom: 12 },
+  es: { fontSize: 22, fontFamily: fonts.w700, color: colors.ink, marginBottom: 12 },
   listen: { flexDirection: 'row', alignItems: 'flex-end', gap: 16, marginBottom: 12, alignSelf: 'center' },
   answer: {
     minHeight: 112,

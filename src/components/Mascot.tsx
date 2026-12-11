@@ -13,6 +13,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import Svg, { Circle, Defs, Ellipse, G, LinearGradient, Path, RadialGradient, Stop } from 'react-native-svg';
 import { onSpeakingChange } from '@/lib/speech';
+import { fonts } from '@/theme';
 
 export type Mood = 'happy' | 'cheer' | 'think' | 'oops' | 'surprised' | 'sleep';
 
@@ -247,8 +248,8 @@ function Eye({ mood }: { mood: Mood }) {
   if (mood === 'cheer') {
     return (
       <G>
-        <Circle cx="84" cy="94" r="18" fill="#fff" opacity={0.35} />
-        <Path d="M70 100 Q 84 82 98 100" stroke={C.ink} strokeWidth="6" fill="none" strokeLinecap="round" />
+        <Path d="M70 102 Q 84 84 98 102" stroke={C.ink} strokeWidth="6.5" fill="none" strokeLinecap="round" />
+        <Path d="M72 110 Q 84 116 96 110" stroke="#fff" strokeWidth="3" fill="none" strokeLinecap="round" opacity={0.7} />
       </G>
     );
   }
@@ -270,5 +271,5 @@ function Eye({ mood }: { mood: Mood }) {
 }
 
 const styles = StyleSheet.create({
-  z: { position: 'absolute', fontWeight: '900', color: '#7C8DB5' },
+  z: { position: 'absolute', fontFamily: fonts.w900, color: '#7C8DB5' },
 });

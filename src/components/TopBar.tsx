@@ -3,7 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
 import { stats } from '@/engine/progress';
 import { useAppState } from '@/lib/store';
-import { colors, radius } from '@/theme';
+import { colors, radius, fonts } from '@/theme';
 import { ProgressBar } from './ProgressBar';
 
 /** Racha, XP y avance de la meta diaria. */
@@ -50,7 +50,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', justifyContent: 'space-between' },
   pill: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 8, paddingVertical: 4, borderRadius: radius.pill },
   pillEmoji: { fontSize: 20 },
-  pillText: { fontSize: 17, fontWeight: '900' },
+  pillText: { fontSize: 17, fontFamily: fonts.w900 },
   goal: { gap: 6 },
-  goalText: { fontSize: 14, fontWeight: '800', color: colors.inkSoft },
+  goalText: { fontSize: 14, fontFamily: fonts.w800, color: colors.inkSoft },
 });

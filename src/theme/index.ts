@@ -1,5 +1,3 @@
-import { Platform } from 'react-native';
-
 export const colors = {
   bg: '#FFF9EE',
   surface: '#FFFFFF',
@@ -43,12 +41,18 @@ export const unitPalette = [
 export const radius = { sm: 10, md: 16, lg: 24, pill: 999 };
 export const space = (n: number) => n * 4;
 
-const rounded = Platform.select({ ios: 'System', default: undefined });
+/** Nunito (redondeada y amigable). Los nombres coinciden con los que carga `useFonts`. */
+export const fonts = {
+  w500: 'Nunito_600SemiBold',
+  w600: 'Nunito_700Bold',
+  w700: 'Nunito_700Bold',
+  w800: 'Nunito_800ExtraBold',
+  w900: 'Nunito_900Black',
+};
 
 export const font = {
-  family: rounded,
-  title: { fontSize: 28, fontWeight: '900' as const, color: colors.ink },
-  h2: { fontSize: 20, fontWeight: '800' as const, color: colors.ink },
-  body: { fontSize: 17, fontWeight: '500' as const, color: colors.ink },
-  small: { fontSize: 14, fontWeight: '600' as const, color: colors.inkSoft },
+  title: { fontSize: 28, fontFamily: fonts.w900, color: colors.ink },
+  h2: { fontSize: 20, fontFamily: fonts.w800, color: colors.ink },
+  body: { fontSize: 17, fontFamily: fonts.w500, color: colors.ink },
+  small: { fontSize: 14, fontFamily: fonts.w600, color: colors.inkSoft },
 };

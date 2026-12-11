@@ -3,7 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import type { Step } from '@/content/types';
 import { shuffle } from '@/engine/text';
 import { speak } from '@/lib/speech';
-import { colors, radius } from '@/theme';
+import { colors, radius, fonts } from '@/theme';
 import { SpeakButton } from '../SpeakButton';
 import { Option, Prompt, type ExerciseProps } from './shared';
 
@@ -87,11 +87,11 @@ export function Fill({ step, onReady, locked }: ExerciseProps<FillStep>) {
 
 const styles = StyleSheet.create({
   q: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 24 },
-  qText: { fontSize: 24, fontWeight: '800', color: colors.ink, flexShrink: 1 },
+  qText: { fontSize: 24, fontFamily: fonts.w800, color: colors.ink, flexShrink: 1 },
   sentence: { backgroundColor: '#fff', borderRadius: radius.md, borderWidth: 2, borderColor: colors.line, padding: 18, marginBottom: 24, gap: 8 },
-  sentenceText: { fontSize: 24, fontWeight: '800', color: colors.ink, lineHeight: 36 },
+  sentenceText: { fontSize: 24, fontFamily: fonts.w800, color: colors.ink, lineHeight: 36 },
   blank: { color: colors.inkSoft },
   blankFilled: { color: colors.blue, textDecorationLine: 'underline' },
-  es: { fontSize: 16, color: colors.inkSoft, fontWeight: '600' },
+  es: { fontSize: 16, color: colors.inkSoft, fontFamily: fonts.w600 },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
 });

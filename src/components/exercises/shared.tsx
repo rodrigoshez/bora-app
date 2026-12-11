@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withSequence, withSpring, withTiming } from 'react-native-reanimated';
 import type { Bridge } from '@/content/types';
 import { select } from '@/lib/feedback';
-import { colors, radius } from '@/theme';
+import { colors, radius, fonts } from '@/theme';
 
 export type Result = {
   ok: boolean;
@@ -130,10 +130,10 @@ export function Chip({ label, onPress, ghost, disabled }: { label: string; onPre
 
 export const styles = StyleSheet.create({
   tag: { alignSelf: 'flex-start', paddingHorizontal: 10, paddingVertical: 5, borderRadius: radius.pill },
-  tagText: { fontSize: 13, fontWeight: '800' },
-  prompt: { fontSize: 22, fontWeight: '900', color: colors.ink, marginBottom: 16 },
+  tagText: { fontSize: 13, fontFamily: fonts.w800 },
+  prompt: { fontSize: 22, fontFamily: fonts.w900, color: colors.ink, marginBottom: 16 },
   option: { borderWidth: 2, borderRadius: radius.md, paddingVertical: 14, paddingHorizontal: 16 },
-  optionText: { fontSize: 18, fontWeight: '700' },
+  optionText: { fontSize: 18, fontFamily: fonts.w700 },
   optionSub: { fontSize: 14, color: colors.inkSoft, marginTop: 2 },
   chip: {
     backgroundColor: '#fff',
@@ -144,5 +144,5 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 13,
   },
   chipGhost: { backgroundColor: '#EFE7D6', borderColor: '#EFE7D6' },
-  chipText: { fontSize: 18, fontWeight: '700', color: colors.ink },
+  chipText: { fontSize: 18, fontFamily: fonts.w700, color: colors.ink },
 });

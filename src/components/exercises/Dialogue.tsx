@@ -5,7 +5,7 @@ import type { DialogueOption, Step } from '@/content/types';
 import { shuffle } from '@/engine/text';
 import { miss, success } from '@/lib/feedback';
 import { speak } from '@/lib/speech';
-import { colors, radius } from '@/theme';
+import { colors, radius, fonts } from '@/theme';
 import { SpeakButton } from '../SpeakButton';
 import { Option, type ExerciseProps } from './shared';
 
@@ -97,18 +97,18 @@ export function Dialogue({ step, onReady }: ExerciseProps<DialogueStep>) {
 }
 
 const styles = StyleSheet.create({
-  title: { fontSize: 22, fontWeight: '900', color: colors.ink },
-  scene: { fontSize: 15, color: colors.inkSoft, fontWeight: '600', marginTop: 4 },
-  toggle: { color: colors.blue, fontWeight: '800', marginVertical: 10 },
+  title: { fontSize: 22, fontFamily: fonts.w900, color: colors.ink },
+  scene: { fontSize: 15, color: colors.inkSoft, fontFamily: fonts.w600, marginTop: 4 },
+  toggle: { color: colors.blue, fontFamily: fonts.w800, marginVertical: 10 },
   avatar: { fontSize: 28, marginBottom: 4 },
   bubbleRow: { flexDirection: 'row', alignItems: 'flex-end', gap: 6 },
   bubble: { maxWidth: '82%', borderRadius: radius.md, padding: 12, gap: 4 },
   npc: { backgroundColor: '#fff', borderWidth: 2, borderColor: colors.line, borderBottomLeftRadius: 4 },
   me: { backgroundColor: colors.blue, borderBottomRightRadius: 4 },
   bubbleHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  bubblePt: { fontSize: 17, fontWeight: '700', color: colors.ink, flexShrink: 1 },
-  bubbleEs: { fontSize: 14, color: colors.inkSoft, fontWeight: '600' },
-  end: { textAlign: 'center', fontSize: 18, fontWeight: '900', color: colors.green, marginTop: 8 },
-  your: { fontWeight: '900', color: colors.inkSoft, textTransform: 'uppercase', fontSize: 13, letterSpacing: 1 },
-  why: { color: colors.orangeDark, fontWeight: '700', marginTop: 4, marginLeft: 4 },
+  bubblePt: { fontSize: 17, fontFamily: fonts.w700, color: colors.ink, flexShrink: 1 },
+  bubbleEs: { fontSize: 14, color: colors.inkSoft, fontFamily: fonts.w600 },
+  end: { textAlign: 'center', fontSize: 18, fontFamily: fonts.w900, color: colors.green, marginTop: 8 },
+  your: { fontFamily: fonts.w900, color: colors.inkSoft, textTransform: 'uppercase', fontSize: 13, letterSpacing: 1 },
+  why: { color: colors.orangeDark, fontFamily: fonts.w700, marginTop: 4, marginLeft: 4 },
 });

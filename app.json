@@ -35,7 +35,8 @@
           "microphonePermission": "Bora! usa el micrófono para que te grabes y compares tu pronunciación."
         }
       ],
-      "expo-sqlite"
+      "expo-sqlite",
+      "expo-font"
     ],
     "scheme": "bora",
     "experiments": {

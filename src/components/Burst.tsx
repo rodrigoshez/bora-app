@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
-import { colors } from '@/theme';
+import { colors, fonts } from '@/theme';
 
 const COLORS = [colors.yellow, colors.green, colors.blue, colors.orange, colors.purple];
 
@@ -35,5 +35,5 @@ export function Burst({ count = 10, distance = 46 }: { count?: number; distance?
 
 const styles = StyleSheet.create({
   wrap: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' },
-  star: { position: 'absolute', fontSize: 16, fontWeight: '900' },
+  star: { position: 'absolute', fontSize: 16, fontFamily: fonts.w900 },
 });

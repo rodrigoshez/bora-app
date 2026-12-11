@@ -10,7 +10,7 @@ import { lessons, units } from '@/content';
 import { lastWeek, stats } from '@/engine/progress';
 import { currentVoiceLabel, speak } from '@/lib/speech';
 import { resetAll, update, useAppState } from '@/lib/store';
-import { colors, radius } from '@/theme';
+import { colors, radius, fonts } from '@/theme';
 
 const WEEKDAYS = ['D', 'L', 'M', 'M', 'J', 'V', 'S'];
 
@@ -141,7 +141,7 @@ export default function Profile() {
         <View style={[styles.card, { backgroundColor: colors.blueSoft, borderColor: colors.blueSoft }]}>
           <Text style={styles.h3}>🎧 Voz</Text>
           <Text style={styles.body}>
-            Usando: <Text style={{ fontWeight: '900' }}>{voice}</Text>
+            Usando: <Text style={{ fontFamily: fonts.w900 }}>{voice}</Text>
           </Text>
           <Button
             title="Probar voz"
@@ -194,28 +194,28 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.bg },
   content: { padding: 20, gap: 16, paddingBottom: 60 },
   hero: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  name: { fontSize: 28, fontWeight: '900', color: colors.ink },
-  sub: { fontSize: 15, fontWeight: '600', color: colors.inkSoft },
+  name: { fontSize: 28, fontFamily: fonts.w900, color: colors.ink },
+  sub: { fontSize: 15, fontFamily: fonts.w600, color: colors.inkSoft },
   card: { backgroundColor: '#fff', borderRadius: radius.lg, borderWidth: 2, borderColor: colors.line, padding: 16, gap: 10 },
-  h2: { fontSize: 20, fontWeight: '900', color: colors.ink, marginTop: 4 },
-  h3: { fontSize: 16, fontWeight: '900', color: colors.ink },
-  body: { fontSize: 15, fontWeight: '600', color: colors.ink, lineHeight: 21 },
-  small: { fontSize: 13, fontWeight: '600', color: colors.inkSoft },
-  level: { fontSize: 18, fontWeight: '900', color: colors.green },
-  levelNext: { fontSize: 15, fontWeight: '900', color: colors.inkSoft },
+  h2: { fontSize: 20, fontFamily: fonts.w900, color: colors.ink, marginTop: 4 },
+  h3: { fontSize: 16, fontFamily: fonts.w900, color: colors.ink },
+  body: { fontSize: 15, fontFamily: fonts.w600, color: colors.ink, lineHeight: 21 },
+  small: { fontSize: 13, fontFamily: fonts.w600, color: colors.inkSoft },
+  level: { fontSize: 18, fontFamily: fonts.w900, color: colors.green },
+  levelNext: { fontSize: 15, fontFamily: fonts.w900, color: colors.inkSoft },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   stat: { width: '31%', flexGrow: 1, backgroundColor: '#fff', borderRadius: radius.md, borderWidth: 2, borderColor: colors.line, padding: 10, alignItems: 'center' },
-  statValue: { fontSize: 22, fontWeight: '900', color: colors.ink },
-  statLabel: { fontSize: 12, fontWeight: '700', color: colors.inkSoft },
+  statValue: { fontSize: 22, fontFamily: fonts.w900, color: colors.ink },
+  statLabel: { fontSize: 12, fontFamily: fonts.w700, color: colors.inkSoft },
   chart: { flexDirection: 'row', height: 130, gap: 8, alignItems: 'flex-end' },
   barCol: { flex: 1, alignItems: 'center', height: '100%' },
-  barValue: { fontSize: 11, fontWeight: '800', color: colors.inkSoft, height: 16 },
+  barValue: { fontSize: 11, fontFamily: fonts.w800, color: colors.inkSoft, height: 16 },
   barTrack: { flex: 1, width: '70%', justifyContent: 'flex-end', backgroundColor: '#F4EFE5', borderRadius: 6, overflow: 'hidden' },
   bar: { width: '100%', borderRadius: 6 },
-  barLabel: { fontSize: 12, fontWeight: '800', color: colors.inkSoft, marginTop: 4 },
+  barLabel: { fontSize: 12, fontFamily: fonts.w800, color: colors.inkSoft, marginTop: 4 },
   badges: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   badge: { width: '47%', flexGrow: 1, backgroundColor: '#fff', borderRadius: radius.md, borderWidth: 2, borderColor: colors.line, padding: 12, alignItems: 'center', gap: 2 },
-  badgeTitle: { fontSize: 14, fontWeight: '900', color: colors.ink, textAlign: 'center' },
-  badgeDesc: { fontSize: 12, fontWeight: '600', color: colors.inkSoft, textAlign: 'center' },
+  badgeTitle: { fontSize: 14, fontFamily: fonts.w900, color: colors.ink, textAlign: 'center' },
+  badgeDesc: { fontSize: 12, fontFamily: fonts.w600, color: colors.inkSoft, textAlign: 'center' },
   row2: { flexDirection: 'row', gap: 8 },
 });

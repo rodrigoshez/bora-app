@@ -2,7 +2,7 @@ import { Redirect, Tabs } from 'expo-router';
 import { Text } from 'react-native';
 import { useAppState } from '@/lib/store';
 import { dueCards } from '@/engine/progress';
-import { colors } from '@/theme';
+import { colors, fonts } from '@/theme';
 
 const icon = (emoji: string) =>
   function TabIcon({ focused }: { focused: boolean }) {
@@ -20,7 +20,7 @@ export default function TabsLayout() {
         headerShown: false,
         tabBarActiveTintColor: colors.green,
         tabBarInactiveTintColor: colors.inkSoft,
-        tabBarLabelStyle: { fontWeight: '800', fontSize: 11 },
+        tabBarLabelStyle: { fontFamily: fonts.w800, fontSize: 11 },
         tabBarStyle: { backgroundColor: '#fff', borderTopColor: colors.line, borderTopWidth: 2 },
       }}
     >

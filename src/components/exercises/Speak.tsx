@@ -10,7 +10,7 @@ import {
 } from 'expo-audio';
 import type { Step } from '@/content/types';
 import { stopSpeaking } from '@/lib/speech';
-import { colors, radius } from '@/theme';
+import { colors, radius, fonts } from '@/theme';
 import { Button } from '../Button';
 import { SpeakButton } from '../SpeakButton';
 import { Prompt, type ExerciseProps } from './shared';
@@ -91,11 +91,11 @@ export function Speak({ step, onReady }: ExerciseProps<Extract<Step, { kind: 'sp
 
 const styles = StyleSheet.create({
   card: { backgroundColor: '#fff', borderRadius: radius.lg, borderWidth: 2, borderColor: colors.line, padding: 18, gap: 8 },
-  pt: { fontSize: 24, fontWeight: '900', color: colors.ink },
-  es: { fontSize: 16, fontWeight: '600', color: colors.inkSoft },
+  pt: { fontSize: 24, fontFamily: fonts.w900, color: colors.ink },
+  es: { fontSize: 16, fontFamily: fonts.w600, color: colors.inkSoft },
   row: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 8 },
-  hint: { fontSize: 15, fontWeight: '700', color: colors.inkSoft },
-  live: { color: colors.orange, fontWeight: '800', textAlign: 'center', fontSize: 16 },
-  error: { color: colors.orangeDark, fontWeight: '700', textAlign: 'center' },
-  footer: { marginTop: 20, fontSize: 14, color: colors.inkSoft, fontWeight: '600', textAlign: 'center' },
+  hint: { fontSize: 15, fontFamily: fonts.w700, color: colors.inkSoft },
+  live: { color: colors.orange, fontFamily: fonts.w800, textAlign: 'center', fontSize: 16 },
+  error: { color: colors.orangeDark, fontFamily: fonts.w700, textAlign: 'center' },
+  footer: { marginTop: 20, fontSize: 14, color: colors.inkSoft, fontFamily: fonts.w600, textAlign: 'center' },
 });

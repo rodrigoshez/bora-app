@@ -10,7 +10,7 @@ import { isUnlocked, nextLesson, units, upcoming } from '@/content';
 import type { Lesson } from '@/content/types';
 import { miss, tap, unlock } from '@/lib/feedback';
 import { useAppState } from '@/lib/store';
-import { colors, radius, unitPalette } from '@/theme';
+import { colors, radius, unitPalette, fonts } from '@/theme';
 
 const OFFSETS = [0, 44, 66, 44, 0, -44, -66, -44];
 
@@ -41,6 +41,9 @@ export default function Home() {
           return (
             <View key={u.id} style={{ marginBottom: 28 }}>
               <View style={[styles.unit, { backgroundColor: pal.main, borderColor: pal.dark }]}>
+                <View style={styles.unitBlobA} />
+                <View style={styles.unitBlobB} />
+                <Text style={styles.unitArt}>{u.emoji}</Text>
                 <Text style={styles.unitKicker}>
                   {u.level} · UNIDAD {ui + 1}
                 </Text>
@@ -112,6 +115,13 @@ function Node({ lesson, offset, color, done, unlocked, current, fresh }: NodePro
   }, [fresh, pop]);
   const popStyle = useAnimatedStyle(() => ({ transform: [{ scale: pop.value }] }));
 
+  // Anillo que "late" alrededor de la lección actual.
+  const ring = useSharedValue(0);
+  useEffect(() => {
+    if (current) ring.value = withRepeat(withTiming(1, { duration: 1600 }), -1);
+  }, [current, ring]);
+  const ringStyle = useAnimatedStyle(() => ({ opacity: 0.55 * (1 - ring.value), transform: [{ scale: 1 + ring.value * 0.45 }] }));
+
   const bg = !unlocked ? colors.locked : done ? colors.yellow : color.main;
   const edge = !unlocked ? colors.lockedDark : done ? colors.yellowDark : color.dark;
   const icon = !unlocked ? '🔒' : lesson.mission ? '🏆' : done ? '⭐' : '📖';
@@ -125,6 +135,7 @@ function Node({ lesson, offset, color, done, unlocked, current, fresh }: NodePro
         </Animated.View>
       ) : null}
       <Animated.View style={popStyle}>
+      {current ? <Animated.View pointerEvents="none" style={[styles.ring, { width: size, height: size, borderRadius: size, borderColor: color.main }, ringStyle]} /> : null}
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={`${lesson.title}${unlocked ? '' : ' (bloqueada)'}`}
@@ -137,6 +148,7 @@ function Node({ lesson, offset, color, done, unlocked, current, fresh }: NodePro
         {({ pressed }) => (
           <View style={[styles.nodeEdge, { width: size, height: size + 8, borderRadius: size, backgroundColor: edge, paddingBottom: pressed ? 0 : 8, paddingTop: pressed ? 8 : 0 }]}>
             <View style={[styles.node, { width: size, height: size, borderRadius: size, backgroundColor: bg }]}>
+              <View style={[styles.nodeShine, { width: size * 0.5, borderRadius: size }]} />
               <Text style={{ fontSize: lesson.mission ? 36 : 30 }}>{icon}</Text>
             </View>
           </View>
@@ -156,21 +168,26 @@ function Node({ lesson, offset, color, done, unlocked, current, fresh }: NodePro
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.bg },
   content: { padding: 16, paddingBottom: 60 },
-  unit: { borderRadius: radius.lg, padding: 18, borderBottomWidth: 6 },
-  unitKicker: { color: 'rgba(255,255,255,0.85)', fontWeight: '900', fontSize: 13, letterSpacing: 1 },
-  unitTitle: { color: '#fff', fontWeight: '900', fontSize: 24, marginTop: 4 },
-  unitPt: { color: 'rgba(255,255,255,0.9)', fontWeight: '700', fontStyle: 'italic', fontSize: 16 },
-  unitGoal: { color: '#fff', fontWeight: '700', fontSize: 15, marginTop: 8 },
-  unitCount: { color: '#fff', fontWeight: '900' },
+  unit: { borderRadius: radius.lg, padding: 18, borderBottomWidth: 6, overflow: 'hidden' },
+  unitKicker: { color: 'rgba(255,255,255,0.85)', fontFamily: fonts.w900, fontSize: 13, letterSpacing: 1 },
+  unitTitle: { color: '#fff', fontFamily: fonts.w900, fontSize: 24, marginTop: 4 },
+  unitPt: { color: 'rgba(255,255,255,0.9)', fontFamily: fonts.w700, fontStyle: 'italic', fontSize: 16 },
+  unitGoal: { color: '#fff', fontFamily: fonts.w700, fontSize: 15, marginTop: 8 },
+  unitCount: { color: '#fff', fontFamily: fonts.w900 },
   path: { alignItems: 'center', paddingTop: 24, gap: 18 },
   nodeWrap: { alignItems: 'center' },
   nodeEdge: { alignItems: 'center' },
+  nodeShine: { position: 'absolute', top: 8, height: 10, backgroundColor: 'rgba(255,255,255,0.35)' },
+  ring: { position: 'absolute', top: 0, left: 0, borderWidth: 4 },
+  unitArt: { position: 'absolute', right: -8, bottom: -14, fontSize: 96, opacity: 0.22, transform: [{ rotate: '-12deg' }] },
+  unitBlobA: { position: 'absolute', right: -30, top: -30, width: 120, height: 120, borderRadius: 60, backgroundColor: 'rgba(255,255,255,0.12)' },
+  unitBlobB: { position: 'absolute', right: 60, top: -50, width: 70, height: 70, borderRadius: 35, backgroundColor: 'rgba(255,255,255,0.08)' },
   node: { alignItems: 'center', justifyContent: 'center' },
-  nodeTitle: { marginTop: 6, fontWeight: '800', color: colors.ink, fontSize: 14, maxWidth: 150, textAlign: 'center' },
+  nodeTitle: { marginTop: 6, fontFamily: fonts.w800, color: colors.ink, fontSize: 14, maxWidth: 150, textAlign: 'center' },
   startLabel: { backgroundColor: '#fff', borderWidth: 2, borderRadius: radius.sm, paddingHorizontal: 12, paddingVertical: 6, marginBottom: 8 },
-  startText: { fontWeight: '900', letterSpacing: 1 },
+  startText: { fontFamily: fonts.w900, letterSpacing: 1 },
   mascot: { position: 'absolute', top: 20 },
-  soon: { fontSize: 18, fontWeight: '900', color: colors.inkSoft, marginBottom: 10 },
+  soon: { fontSize: 18, fontFamily: fonts.w900, color: colors.inkSoft, marginBottom: 10 },
   upcoming: { backgroundColor: '#F1EADC', borderRadius: radius.md, padding: 14, marginBottom: 8 },
-  upcomingText: { fontWeight: '700', color: colors.lockedDark, fontSize: 16 },
+  upcomingText: { fontFamily: fonts.w700, color: colors.lockedDark, fontSize: 16 },
 });

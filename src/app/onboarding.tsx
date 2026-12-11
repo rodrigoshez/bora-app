@@ -11,7 +11,7 @@ import { ProgressBar } from '@/components/ProgressBar';
 import type { Gender } from '@/engine/text';
 import { speak } from '@/lib/speech';
 import { update } from '@/lib/store';
-import { colors } from '@/theme';
+import { colors, fonts } from '@/theme';
 
 const goals = [
   { min: 15, label: 'Tranquilo', sub: '15 min al día' },
@@ -43,7 +43,7 @@ export default function Onboarding() {
         <Animated.View key={step} entering={FadeInRight.duration(250)} style={styles.body}>
           {step === 0 ? (
             <View style={styles.center}>
-              <Mascot size={200} mood="cheer" talk />
+              <Mascot size={200} mood="happy" talk />
               <Text style={styles.brand}>Bora!</Text>
               <Text style={styles.lead}>Portugués de Brasil, pensado para quien ya habla español.</Text>
             </View>
@@ -130,9 +130,9 @@ const styles = StyleSheet.create({
   progress: { paddingHorizontal: 20, paddingTop: 12, flexDirection: 'row' },
   body: { flex: 1, padding: 20, justifyContent: 'center' },
   center: { alignItems: 'center', gap: 12 },
-  brand: { fontSize: 52, fontWeight: '900', color: colors.green, letterSpacing: -1 },
-  lead: { fontSize: 19, fontWeight: '700', color: colors.inkSoft, textAlign: 'center', maxWidth: 300 },
-  say: { fontSize: 17, fontWeight: '700', color: colors.ink, lineHeight: 24 },
+  brand: { fontSize: 52, fontFamily: fonts.w900, color: colors.green, letterSpacing: -1 },
+  lead: { fontSize: 19, fontFamily: fonts.w700, color: colors.inkSoft, textAlign: 'center', maxWidth: 300 },
+  say: { fontSize: 17, fontFamily: fonts.w700, color: colors.ink, lineHeight: 24 },
   input: {
     backgroundColor: '#fff',
     borderWidth: 2,
@@ -140,9 +140,9 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     padding: 16,
     fontSize: 22,
-    fontWeight: '700',
+    fontFamily: fonts.w700,
     color: colors.ink,
   },
-  hint: { fontSize: 14, fontWeight: '600', color: colors.inkSoft },
+  hint: { fontSize: 14, fontFamily: fonts.w600, color: colors.inkSoft },
   footer: { padding: 20 },
 });

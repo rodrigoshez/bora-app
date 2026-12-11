@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import type { Item, Step } from '@/content/types';
 import { speak } from '@/lib/speech';
-import { colors, radius } from '@/theme';
+import { colors, radius, fonts } from '@/theme';
 import { SpeakButton } from '../SpeakButton';
 import { BridgeTag, bridgeInfo, type ExerciseProps } from './shared';
 
@@ -65,19 +65,19 @@ export function Tip({ step, onReady }: ExerciseProps<Extract<Step, { kind: 'tip'
 }
 
 const styles = StyleSheet.create({
-  kicker: { fontSize: 15, fontWeight: '900', color: colors.purple, textTransform: 'uppercase', letterSpacing: 1 },
+  kicker: { fontSize: 15, fontFamily: fonts.w900, color: colors.purple, textTransform: 'uppercase', letterSpacing: 1 },
   card: { backgroundColor: '#fff', borderRadius: radius.lg, borderWidth: 2, borderColor: colors.line, padding: 18, gap: 14 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 16 },
-  pt: { fontSize: 28, fontWeight: '900', color: colors.ink },
-  es: { fontSize: 18, fontWeight: '600', color: colors.inkSoft, marginTop: 4 },
+  pt: { fontSize: 28, fontFamily: fonts.w900, color: colors.ink },
+  es: { fontSize: 18, fontFamily: fonts.w600, color: colors.inkSoft, marginTop: 4 },
   slow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  slowText: { fontSize: 15, fontWeight: '700', color: colors.blue },
+  slowText: { fontSize: 15, fontFamily: fonts.w700, color: colors.blue },
   note: { borderRadius: radius.md, padding: 14, gap: 8 },
-  noteText: { fontSize: 17, fontWeight: '600', color: colors.ink, lineHeight: 24 },
-  tipTitle: { fontSize: 26, fontWeight: '900', color: colors.ink },
+  noteText: { fontSize: 17, fontFamily: fonts.w600, color: colors.ink, lineHeight: 24 },
+  tipTitle: { fontSize: 26, fontFamily: fonts.w900, color: colors.ink },
   tipBody: { backgroundColor: '#fff', borderRadius: radius.md, borderWidth: 2, padding: 16 },
-  tipText: { fontSize: 17, lineHeight: 26, color: colors.ink, fontWeight: '500' },
+  tipText: { fontSize: 17, lineHeight: 26, color: colors.ink, fontFamily: fonts.w500 },
   example: { flexDirection: 'row', gap: 12, alignItems: 'center', backgroundColor: '#fff', borderRadius: radius.md, padding: 12, borderWidth: 2, borderColor: colors.line },
-  exPt: { fontSize: 18, fontWeight: '800', color: colors.ink },
-  exEs: { fontSize: 15, color: colors.inkSoft, fontWeight: '600' },
+  exPt: { fontSize: 18, fontFamily: fonts.w800, color: colors.ink },
+  exEs: { fontSize: 15, color: colors.inkSoft, fontFamily: fonts.w600 },
 });

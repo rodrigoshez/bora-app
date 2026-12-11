@@ -16,7 +16,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import type { PlanStep } from '@/engine/plan';
 import { celebrate, combo, miss, success } from '@/lib/feedback';
 import { stopSpeaking } from '@/lib/speech';
-import { colors, radius } from '@/theme';
+import { colors, radius, fonts } from '@/theme';
 import { Burst } from './Burst';
 import { Button } from './Button';
 import { Confetti } from './Confetti';
@@ -190,7 +190,7 @@ export function LessonPlayer({ steps, onFinish, onExit, finishTitle }: Props) {
           </View>
           {!result.ok && result.answer ? (
             <Text style={styles.sheetText}>
-              Respuesta: <Text style={{ fontWeight: '900' }}>{result.answer}</Text>
+              Respuesta: <Text style={{ fontFamily: fonts.w900 }}>{result.answer}</Text>
             </Text>
           ) : null}
           {result.note ? <Text style={styles.sheetNote}>{result.note}</Text> : null}
@@ -276,24 +276,24 @@ function Stat({ label, value, color, delay }: { label: string; value: string; co
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.bg },
   header: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: 18, paddingTop: 8, paddingBottom: 6 },
-  close: { fontSize: 26, color: colors.inkSoft, fontWeight: '700' },
-  combo: { fontSize: 16, fontWeight: '900', color: colors.orange },
-  retry: { marginHorizontal: 20, marginTop: 4, color: colors.orange, fontWeight: '800' },
+  close: { fontSize: 26, color: colors.inkSoft, fontFamily: fonts.w700 },
+  combo: { fontSize: 16, fontFamily: fonts.w900, color: colors.orange },
+  retry: { marginHorizontal: 20, marginTop: 4, color: colors.orange, fontFamily: fonts.w800 },
   body: { padding: 20, paddingBottom: 40 },
   bodyFlex: { flex: 1, padding: 20, paddingBottom: 8 },
   footer: { padding: 20, paddingTop: 8 },
   sheet: { padding: 20, gap: 10, borderTopLeftRadius: radius.lg, borderTopRightRadius: radius.lg },
   sheetHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  sheetTitle: { fontSize: 24, fontWeight: '900' },
-  sheetText: { fontSize: 17, color: colors.ink, fontWeight: '600' },
-  sheetNote: { fontSize: 15, color: colors.inkSoft, fontWeight: '600' },
+  sheetTitle: { fontSize: 24, fontFamily: fonts.w900 },
+  sheetText: { fontSize: 17, color: colors.ink, fontFamily: fonts.w600 },
+  sheetNote: { fontSize: 15, color: colors.inkSoft, fontFamily: fonts.w600 },
   finish: { alignItems: 'center', justifyContent: 'center', padding: 24, gap: 16 },
   hero: { alignItems: 'center', justifyContent: 'center' },
   halo: { position: 'absolute', width: 190, height: 190, borderRadius: 95, backgroundColor: colors.yellowSoft },
-  finishTitle: { fontSize: 30, fontWeight: '900', color: colors.ink, textAlign: 'center' },
-  finishSub: { fontSize: 17, fontWeight: '600', color: colors.inkSoft, textAlign: 'center' },
+  finishTitle: { fontSize: 30, fontFamily: fonts.w900, color: colors.ink, textAlign: 'center' },
+  finishSub: { fontSize: 17, fontFamily: fonts.w600, color: colors.inkSoft, textAlign: 'center' },
   stats: { flexDirection: 'row', gap: 12, marginVertical: 16 },
   stat: { borderWidth: 2, borderRadius: radius.md, overflow: 'hidden', minWidth: 96, alignItems: 'center', backgroundColor: '#fff' },
-  statLabel: { color: '#fff', fontWeight: '900', fontSize: 13, paddingVertical: 4, alignSelf: 'stretch', textAlign: 'center', textTransform: 'uppercase' },
-  statValue: { fontSize: 24, fontWeight: '900', paddingVertical: 10 },
+  statLabel: { color: '#fff', fontFamily: fonts.w900, fontSize: 13, paddingVertical: 4, alignSelf: 'stretch', textAlign: 'center', textTransform: 'uppercase' },
+  statValue: { fontSize: 24, fontFamily: fonts.w900, paddingVertical: 10 },
 });

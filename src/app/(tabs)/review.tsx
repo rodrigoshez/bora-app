@@ -8,7 +8,7 @@ import { dueCards } from '@/engine/progress';
 import { MASTERED_BOX } from '@/engine/srs';
 import { personalize } from '@/engine/text';
 import { useAppState } from '@/lib/store';
-import { colors, radius } from '@/theme';
+import { colors, radius, fonts } from '@/theme';
 
 const BOX_LABELS = ['', 'Nuevas', 'Aprendiendo', 'Aprendiendo', 'Casi', 'Dominadas', 'Dominadas', 'Dominadas', 'Dominadas'];
 
@@ -88,15 +88,15 @@ export default function Review() {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.bg },
   content: { padding: 20, gap: 18, paddingBottom: 60 },
-  title: { fontSize: 30, fontWeight: '900', color: colors.ink },
-  say: { fontSize: 16, fontWeight: '700', color: colors.ink, lineHeight: 22 },
-  h2: { fontSize: 20, fontWeight: '900', color: colors.ink, marginTop: 8 },
+  title: { fontSize: 30, fontFamily: fonts.w900, color: colors.ink },
+  say: { fontSize: 16, fontFamily: fonts.w700, color: colors.ink, lineHeight: 22 },
+  h2: { fontSize: 20, fontFamily: fonts.w900, color: colors.ink, marginTop: 8 },
   buckets: { flexDirection: 'row', gap: 10 },
   bucket: { flex: 1, borderWidth: 2, borderRadius: radius.md, padding: 12, alignItems: 'center', backgroundColor: '#fff' },
-  bucketN: { fontSize: 28, fontWeight: '900' },
-  bucketLabel: { fontSize: 13, fontWeight: '800', color: colors.inkSoft },
+  bucketN: { fontSize: 28, fontFamily: fonts.w900 },
+  bucketLabel: { fontSize: 13, fontFamily: fonts.w800, color: colors.inkSoft },
   row: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#fff', padding: 12, borderRadius: radius.md, borderWidth: 2, borderColor: colors.line },
-  pt: { fontSize: 17, fontWeight: '800', color: colors.ink },
-  es: { fontSize: 14, fontWeight: '600', color: colors.inkSoft },
-  badge: { fontSize: 12, fontWeight: '800', color: colors.orange },
+  pt: { fontSize: 17, fontFamily: fonts.w800, color: colors.ink },
+  es: { fontSize: 14, fontFamily: fonts.w600, color: colors.inkSoft },
+  badge: { fontSize: 12, fontFamily: fonts.w800, color: colors.orange },
 });

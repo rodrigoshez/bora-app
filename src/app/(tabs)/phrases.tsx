@@ -7,7 +7,7 @@ import { units } from '@/content';
 import { normalize, personalize } from '@/engine/text';
 import { speak } from '@/lib/speech';
 import { useAppState } from '@/lib/store';
-import { colors, radius } from '@/theme';
+import { colors, radius, fonts } from '@/theme';
 
 /** Tu libreta: todo lo que ya aprendiste, agrupado por situación. Toca para escuchar. */
 export default function Phrases() {
@@ -81,16 +81,16 @@ export default function Phrases() {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.bg },
   head: { padding: 20, paddingBottom: 8, gap: 12 },
-  title: { fontSize: 30, fontWeight: '900', color: colors.ink },
-  search: { backgroundColor: '#fff', borderRadius: radius.md, borderWidth: 2, borderColor: colors.line, padding: 12, fontSize: 16, color: colors.ink },
+  title: { fontSize: 30, fontFamily: fonts.w900, color: colors.ink },
+  search: { backgroundColor: '#fff', borderRadius: radius.md, borderWidth: 2, borderColor: colors.line, padding: 12, fontSize: 16, fontFamily: fonts.w600, color: colors.ink },
   content: { padding: 20, paddingTop: 8, gap: 20, paddingBottom: 60 },
-  empty: { fontSize: 16, color: colors.inkSoft, fontWeight: '600', textAlign: 'center' },
-  h2: { fontSize: 18, fontWeight: '900', color: colors.ink },
+  empty: { fontSize: 16, color: colors.inkSoft, fontFamily: fonts.w600, textAlign: 'center' },
+  h2: { fontSize: 18, fontFamily: fonts.w900, color: colors.ink },
   card: { backgroundColor: '#fff', borderRadius: radius.md, borderWidth: 2, borderColor: colors.line, padding: 12, gap: 10 },
   cardRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   speaker: { fontSize: 20 },
-  pt: { fontSize: 17, fontWeight: '800', color: colors.ink },
-  es: { fontSize: 14, fontWeight: '600', color: colors.inkSoft },
+  pt: { fontSize: 17, fontFamily: fonts.w800, color: colors.ink },
+  es: { fontSize: 14, fontFamily: fonts.w600, color: colors.inkSoft },
   note: { gap: 6, backgroundColor: colors.bg, borderRadius: radius.sm, padding: 10 },
-  noteText: { fontSize: 15, fontWeight: '600', color: colors.ink },
+  noteText: { fontSize: 15, fontFamily: fonts.w600, color: colors.ink },
 });

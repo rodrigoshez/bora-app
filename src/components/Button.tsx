@@ -1,5 +1,5 @@
 import { Pressable, StyleSheet, Text, View, type ViewStyle } from 'react-native';
-import { colors, radius } from '@/theme';
+import { colors, radius, fonts } from '@/theme';
 import { tap } from '@/lib/feedback';
 
 type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'blue';
@@ -60,5 +60,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  text: { fontSize: 17, fontWeight: '800', letterSpacing: 0.5, textTransform: 'uppercase' },
+  text: { fontSize: 17, fontFamily: fonts.w800, letterSpacing: 0.5, textTransform: 'uppercase' },
 });
