@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { lessons, units } from '../content/index.ts';
 import { pronunciation } from '../content/pronunciation.ts';
 import type { Step } from '../content/types';
-import { personalizeDeep } from '../engine/text.ts';
+import { normalize, personalizeDeep, tokenize } from '../engine/text.ts';
 
 const where = (l: string, i: number, s: Step) => `${l} paso ${i} (${s.kind})`;
 
@@ -61,4 +61,18 @@ test('cada palabra trae su pronunciación escrita', () => {
 test('no hay pronunciaciones de palabras que no existen', () => {
   const ids = new Set(lessons.flatMap((l) => l.items.map((i) => i.id)));
   assert.deepEqual(Object.keys(pronunciation).filter((id) => !ids.has(id)), []);
+});
+
+test('las fichas extra de ordenar no están en la respuesta', () => {
+  for (const gender of ['m', 'f'] as const) {
+    for (const l of personalizeDeep(lessons, { name: 'Sam', gender })) {
+      l.steps.forEach((s, i) => {
+        if ((s.kind === 'build' || s.kind === 'listen') && s.extra) {
+          const words = new Set(tokenize(s.pt).map((w) => normalize(w)));
+          const clash = s.extra.filter((w) => words.has(normalize(w)));
+          assert.deepEqual(clash, [], where(l.id, i, s));
+        }
+      });
+    }
+  }
 });
