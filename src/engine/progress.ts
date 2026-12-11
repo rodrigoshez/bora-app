@@ -20,7 +20,7 @@ export type State = {
   minutes: Record<string, number>;
   xpByDay: Record<string, number>;
   streak: { count: number; best: number; last: string | null };
-  settings: { slowFirst: boolean };
+  settings: { slowFirst: boolean; sound: boolean };
 };
 
 export const initialState = (): State => ({
@@ -32,7 +32,7 @@ export const initialState = (): State => ({
   minutes: {},
   xpByDay: {},
   streak: { count: 0, best: 0, last: null },
-  settings: { slowFirst: false },
+  settings: { slowFirst: false, sound: true },
 });
 
 /** Racha visible hoy: si ayer no estudiaste, ya se reinició. */

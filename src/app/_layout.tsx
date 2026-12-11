@@ -1,6 +1,9 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { preloadSounds } from '@/lib/sound';
 import { colors } from '@/theme';
+
+preloadSounds();
 
 export default function RootLayout() {
   return (

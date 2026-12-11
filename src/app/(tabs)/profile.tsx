@@ -116,6 +116,18 @@ export default function Profile() {
               </View>
             ))}
           </View>
+          <Text style={styles.h3}>Sonidos</Text>
+          <View style={styles.row2}>
+            {([true, false] as const).map((on) => (
+              <View key={String(on)} style={{ flex: 1 }}>
+                <Option
+                  label={on ? '🔊 Activados' : '🔇 Silencio'}
+                  state={state.settings.sound === on ? 'selected' : 'idle'}
+                  onPress={() => update((st) => ({ ...st, settings: { ...st.settings, sound: on } }))}
+                />
+              </View>
+            ))}
+          </View>
           <Text style={styles.h3}>Meta diaria</Text>
           <View style={styles.row2}>
             {[15, 30, 45, 60].map((g) => (

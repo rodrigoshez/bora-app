@@ -1,14 +1,14 @@
 import { router } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import Animated, { FadeIn, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
+import Animated, { FadeIn, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withSpring, withTiming } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Mascot } from '@/components/Mascot';
 import { ProgressBar } from '@/components/ProgressBar';
 import { TopBar } from '@/components/TopBar';
 import { isUnlocked, nextLesson, units, upcoming } from '@/content';
 import type { Lesson } from '@/content/types';
-import { miss, tap } from '@/lib/feedback';
+import { miss, tap, unlock } from '@/lib/feedback';
 import { useAppState } from '@/lib/store';
 import { colors, radius, unitPalette } from '@/theme';
 
@@ -17,6 +17,19 @@ const OFFSETS = [0, 44, 66, 44, 0, -44, -66, -44];
 export default function Home() {
   const state = useAppState();
   const next = nextLesson(state.completed);
+
+  // Cuando terminas una lección y se desbloquea la siguiente: "pop" y sonido de desbloqueo.
+  const [prevNext, setPrevNext] = useState(next?.id);
+  const [justUnlocked, setJustUnlocked] = useState<string | undefined>();
+  if (prevNext !== next?.id) {
+    setPrevNext(next?.id);
+    setJustUnlocked(next?.id);
+  }
+  useEffect(() => {
+    if (!justUnlocked) return;
+    const t = setTimeout(unlock, 350);
+    return () => clearTimeout(t);
+  }, [justUnlocked]);
 
   return (
     <SafeAreaView style={styles.screen} edges={['top']}>
@@ -54,6 +67,7 @@ export default function Home() {
                     done={Boolean(state.completed[l.id])}
                     unlocked={isUnlocked(l.id, state.completed)}
                     current={next?.id === l.id}
+                    fresh={justUnlocked === l.id}
                   />
                 ))}
               </View>
@@ -81,14 +95,22 @@ type NodeProps = {
   done: boolean;
   unlocked: boolean;
   current: boolean;
+  fresh: boolean;
 };
 
-function Node({ lesson, offset, color, done, unlocked, current }: NodeProps) {
+function Node({ lesson, offset, color, done, unlocked, current, fresh }: NodeProps) {
   const bounce = useSharedValue(0);
   useEffect(() => {
     if (current) bounce.value = withRepeat(withSequence(withTiming(-6, { duration: 600 }), withTiming(0, { duration: 600 })), -1);
   }, [current, bounce]);
   const labelStyle = useAnimatedStyle(() => ({ transform: [{ translateY: bounce.value }] }));
+
+  // "Pop" del nodo recién desbloqueado.
+  const pop = useSharedValue(1);
+  useEffect(() => {
+    if (fresh) pop.value = withSequence(withTiming(0.4, { duration: 0 }), withSpring(1.15, { damping: 5 }), withSpring(1));
+  }, [fresh, pop]);
+  const popStyle = useAnimatedStyle(() => ({ transform: [{ scale: pop.value }] }));
 
   const bg = !unlocked ? colors.locked : done ? colors.yellow : color.main;
   const edge = !unlocked ? colors.lockedDark : done ? colors.yellowDark : color.dark;
@@ -102,6 +124,7 @@ function Node({ lesson, offset, color, done, unlocked, current }: NodeProps) {
           <Text style={[styles.startText, { color: color.main }]}>EMPEZAR</Text>
         </Animated.View>
       ) : null}
+      <Animated.View style={popStyle}>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={`${lesson.title}${unlocked ? '' : ' (bloqueada)'}`}
@@ -119,6 +142,7 @@ function Node({ lesson, offset, color, done, unlocked, current }: NodeProps) {
           </View>
         )}
       </Pressable>
+      </Animated.View>
       <Text style={[styles.nodeTitle, !unlocked && { color: colors.lockedDark }]}>{lesson.title}</Text>
       {current ? (
         <Animated.View entering={FadeIn} style={[styles.mascot, offset > 0 ? { left: -110 } : { right: -110 }]}>

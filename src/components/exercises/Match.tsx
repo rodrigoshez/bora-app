@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import type { Step } from '@/content/types';
 import { shuffle } from '@/engine/text';
-import { miss, success } from '@/lib/feedback';
+import { miss, pop } from '@/lib/feedback';
 import { speak } from '@/lib/speech';
 import { Option, Prompt, type ExerciseProps } from './shared';
 
@@ -23,7 +23,7 @@ export function Match({ step, onDone }: ExerciseProps<Extract<Step, { kind: 'mat
       return;
     }
     if (l === r) {
-      success();
+      pop();
       setDone((d) => new Set(d).add(l));
     } else {
       miss();

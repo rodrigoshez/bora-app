@@ -1,11 +1,23 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import Animated, { FadeInDown, FadeInUp, SlideInDown } from 'react-native-reanimated';
+import Animated, {
+  Easing,
+  FadeInDown,
+  FadeInUp,
+  SlideInDown,
+  useAnimatedStyle,
+  useSharedValue,
+  withRepeat,
+  withSequence,
+  withTiming,
+  ZoomIn,
+} from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { PlanStep } from '@/engine/plan';
-import { celebrate, miss, success } from '@/lib/feedback';
+import { celebrate, combo, miss, success } from '@/lib/feedback';
 import { stopSpeaking } from '@/lib/speech';
 import { colors, radius } from '@/theme';
+import { Burst } from './Burst';
 import { Button } from './Button';
 import { Confetti } from './Confetti';
 import { Mascot } from './Mascot';
@@ -88,8 +100,11 @@ export function LessonPlayer({ steps, onFinish, onExit, finishTitle }: Props) {
       graded.current += 1;
       if (current.step.itemId && current.retry === 0) results.current.push({ itemId: current.step.itemId, correct: r.ok });
       if (r.ok) {
-        success();
-        setStreakRun((n) => n + 1);
+        const run = streakRun + 1;
+        // Rachas de aciertos: sonido especial en 3, 5, 10…
+        if (run === 3 || run === 5 || run % 10 === 0) combo();
+        else success();
+        setStreakRun(run);
       } else {
         miss();
         mistakes.current += 1;
@@ -99,7 +114,7 @@ export function LessonPlayer({ steps, onFinish, onExit, finishTitle }: Props) {
       }
       setResult(r);
     },
-    [advance, current],
+    [advance, current, streakRun],
   );
 
   useEffect(() => {
@@ -147,7 +162,7 @@ export function LessonPlayer({ steps, onFinish, onExit, finishTitle }: Props) {
         </Pressable>
         <ProgressBar value={index / queue.length} />
         {streakRun >= 3 ? (
-          <Animated.Text entering={FadeInUp} style={styles.combo}>
+          <Animated.Text key={streakRun} entering={ZoomIn.springify().damping(8)} style={styles.combo}>
             🔥{streakRun}
           </Animated.Text>
         ) : null}
@@ -167,7 +182,10 @@ export function LessonPlayer({ steps, onFinish, onExit, finishTitle }: Props) {
       {result ? (
         <Animated.View entering={SlideInDown.duration(220)} style={[styles.sheet, { backgroundColor: result.ok ? colors.greenSoft : colors.orangeSoft }]}>
           <View style={styles.sheetHead}>
-            <Mascot size={52} mood={result.ok ? 'cheer' : 'oops'} />
+            <View>
+              <Mascot size={56} mood={result.ok ? 'cheer' : 'oops'} />
+              {result.ok ? <Burst /> : null}
+            </View>
             <Text style={[styles.sheetTitle, { color: result.ok ? colors.greenDark : colors.orangeDark }]}>{result.ok ? pick(cheers) : pick(softFails)}</Text>
           </View>
           {!result.ok && result.answer ? (
@@ -197,25 +215,58 @@ export function LessonPlayer({ steps, onFinish, onExit, finishTitle }: Props) {
 function Finish({ summary, onExit, title }: { summary: LessonSummary & { xp: number }; onExit: () => void; title?: string }) {
   const accuracy = summary.graded ? Math.round(((summary.graded - summary.mistakes) / summary.graded) * 100) : 100;
   const perfect = summary.mistakes === 0;
+  const xp = useCountUp(summary.xp, 900);
+  const glow = useSharedValue(0);
+  useEffect(() => {
+    glow.value = withRepeat(withSequence(withTiming(1, { duration: 1400, easing: Easing.inOut(Easing.quad) }), withTiming(0, { duration: 1400 })), -1);
+  }, [glow]);
+  const halo = useAnimatedStyle(() => ({ opacity: 0.6 + glow.value * 0.4, transform: [{ scale: 1 + glow.value * 0.12 }] }));
+
   return (
     <SafeAreaView style={[styles.screen, styles.finish]}>
       <Confetti />
-      <Mascot size={170} mood="cheer" />
-      <Text style={styles.finishTitle}>{title ?? (perfect ? '¡Lección perfecta!' : '¡Lección completada!')}</Text>
-      <Text style={styles.finishSub}>{perfect ? 'Ni un error. Tá voando! 🚀' : 'Cada error es una palabra que ya no se te va a olvidar.'}</Text>
-      <View style={styles.stats}>
-        <Stat label="XP" value={`+${summary.xp}`} color={colors.yellowDark} />
-        <Stat label="Precisión" value={`${Math.max(0, accuracy)}%`} color={colors.green} />
-        <Stat label="Minutos" value={`${summary.minutes}`} color={colors.blue} />
+      <View style={styles.hero}>
+        <Animated.View style={[styles.halo, halo]} />
+        <Animated.View entering={ZoomIn.springify().damping(9)}>
+          <Mascot size={170} mood="cheer" />
+        </Animated.View>
       </View>
-      <Button title="Continuar" onPress={onExit} style={{ alignSelf: 'stretch' }} />
+      <Animated.Text entering={FadeInDown.delay(250)} style={styles.finishTitle}>
+        {title ?? (perfect ? '¡Lección perfecta!' : '¡Lección completada!')}
+      </Animated.Text>
+      <Animated.Text entering={FadeInDown.delay(400)} style={styles.finishSub}>
+        {perfect ? 'Ni un error. Tá voando! 🚀' : 'Cada error es una palabra que ya no se te va a olvidar.'}
+      </Animated.Text>
+      <View style={styles.stats}>
+        <Stat label="XP" value={`+${xp}`} color={colors.yellowDark} delay={600} />
+        <Stat label="Precisión" value={`${Math.max(0, accuracy)}%`} color={colors.green} delay={800} />
+        <Stat label="Minutos" value={`${summary.minutes}`} color={colors.blue} delay={1000} />
+      </View>
+      <Animated.View entering={FadeInUp.delay(1200)} style={{ alignSelf: 'stretch' }}>
+        <Button title="Continuar" onPress={onExit} />
+      </Animated.View>
     </SafeAreaView>
   );
 }
 
-function Stat({ label, value, color }: { label: string; value: string; color: string }) {
+/** Número que sube desde 0 hasta `to`. */
+function useCountUp(to: number, ms: number) {
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    const start = Date.now() + 600;
+    const id = setInterval(() => {
+      const t = Math.min(1, Math.max(0, (Date.now() - start) / ms));
+      setN(Math.round(to * (1 - Math.pow(1 - t, 3))));
+      if (t >= 1) clearInterval(id);
+    }, 30);
+    return () => clearInterval(id);
+  }, [to, ms]);
+  return n;
+}
+
+function Stat({ label, value, color, delay }: { label: string; value: string; color: string; delay: number }) {
   return (
-    <Animated.View entering={FadeInUp.delay(300)} style={[styles.stat, { borderColor: color }]}>
+    <Animated.View entering={ZoomIn.delay(delay).springify().damping(10)} style={[styles.stat, { borderColor: color }]}>
       <Text style={[styles.statLabel, { backgroundColor: color }]}>{label}</Text>
       <Text style={[styles.statValue, { color }]}>{value}</Text>
     </Animated.View>
@@ -237,6 +288,8 @@ const styles = StyleSheet.create({
   sheetText: { fontSize: 17, color: colors.ink, fontWeight: '600' },
   sheetNote: { fontSize: 15, color: colors.inkSoft, fontWeight: '600' },
   finish: { alignItems: 'center', justifyContent: 'center', padding: 24, gap: 16 },
+  hero: { alignItems: 'center', justifyContent: 'center' },
+  halo: { position: 'absolute', width: 190, height: 190, borderRadius: 95, backgroundColor: colors.yellowSoft },
   finishTitle: { fontSize: 30, fontWeight: '900', color: colors.ink, textAlign: 'center' },
   finishSub: { fontSize: 17, fontWeight: '600', color: colors.inkSoft, textAlign: 'center' },
   stats: { flexDirection: 'row', gap: 12, marginVertical: 16 },

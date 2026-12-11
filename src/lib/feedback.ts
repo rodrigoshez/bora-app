@@ -1,22 +1,54 @@
 import { Platform } from 'react-native';
 import * as Haptics from 'expo-haptics';
+import { play } from './sound';
 
-const enabled = Platform.OS === 'ios' || Platform.OS === 'android';
+const haptics = Platform.OS === 'ios' || Platform.OS === 'android';
+const h = (fn: () => Promise<void>) => {
+  if (haptics) fn().catch(() => {});
+};
 
+/** Botones normales: solo vibración ligera. */
 export function tap() {
-  if (enabled) Haptics.selectionAsync().catch(() => {});
+  h(() => Haptics.selectionAsync());
+}
+
+/** Elegir una opción o ficha: vibración + clic suave. */
+export function select() {
+  tap();
+  play('tap', 0.6);
 }
 
 export function success() {
-  if (enabled) Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+  h(() => Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success));
+  play('correct');
 }
 
 export function miss() {
-  if (enabled) Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning).catch(() => {});
+  h(() => Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning));
+  play('wrong');
+}
+
+export function pop() {
+  h(() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light));
+  play('pop');
+}
+
+export function combo() {
+  play('combo');
+}
+
+export function whoosh() {
+  play('whoosh', 0.7);
+}
+
+export function unlock() {
+  h(() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium));
+  play('unlock');
 }
 
 export function celebrate() {
-  if (!enabled) return;
+  play('complete');
+  if (!haptics) return;
   Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy).catch(() => {});
   setTimeout(() => Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {}), 180);
 }

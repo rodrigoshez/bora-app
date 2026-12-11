@@ -1,4 +1,6 @@
+import { useEffect } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import Animated, { useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
 import { stats } from '@/engine/progress';
 import { useAppState } from '@/lib/store';
 import { colors, radius } from '@/theme';
@@ -14,7 +16,7 @@ export function TopBar() {
     <View style={styles.wrap}>
       <View style={styles.row}>
         <Pill emoji="🇧🇷" text="A1" color={colors.green} />
-        <Pill emoji="🔥" text={`${s.streak}`} color={s.streak > 0 ? colors.orange : colors.lockedDark} />
+        <Pill emoji="🔥" text={`${s.streak}`} color={s.streak > 0 ? colors.orange : colors.lockedDark} alive={s.streak > 0} dim={s.streak === 0} />
         <Pill emoji="⭐" text={`${state.xp}`} color={colors.yellowDark} />
         <Pill emoji="🧠" text={`${s.words}`} color={colors.purple} />
       </View>
@@ -28,10 +30,16 @@ export function TopBar() {
   );
 }
 
-function Pill({ emoji, text, color }: { emoji: string; text: string; color: string }) {
+function Pill({ emoji, text, color, alive, dim }: { emoji: string; text: string; color: string; alive?: boolean; dim?: boolean }) {
+  // La flama "respira" cuando tienes racha activa.
+  const s = useSharedValue(1);
+  useEffect(() => {
+    if (alive) s.value = withRepeat(withSequence(withTiming(1.18, { duration: 700 }), withTiming(1, { duration: 700 })), -1);
+  }, [alive, s]);
+  const flame = useAnimatedStyle(() => ({ transform: [{ scale: s.value }] }));
   return (
     <View style={styles.pill}>
-      <Text style={styles.pillEmoji}>{emoji}</Text>
+      <Animated.Text style={[styles.pillEmoji, dim && { opacity: 0.35 }, flame]}>{emoji}</Animated.Text>
       <Text style={[styles.pillText, { color }]}>{text}</Text>
     </View>
   );

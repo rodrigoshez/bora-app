@@ -1,7 +1,8 @@
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import Animated, { useAnimatedStyle, useSharedValue, withSequence, withSpring, withTiming } from 'react-native-reanimated';
 import type { Bridge } from '@/content/types';
-import { tap } from '@/lib/feedback';
+import { select } from '@/lib/feedback';
 import { colors, radius } from '@/theme';
 
 export type Result = {
@@ -48,6 +49,26 @@ export function Prompt({ children }: { children: ReactNode }) {
 
 type OptionState = 'idle' | 'selected' | 'right' | 'wrong' | 'disabled';
 
+/** Tiembla cuando está mal, rebota cuando está bien y se "hunde" al tocarla. */
+function useJuice(state: OptionState) {
+  const x = useSharedValue(0);
+  const scale = useSharedValue(1);
+  useEffect(() => {
+    if (state === 'wrong') {
+      x.value = withSequence(
+        withTiming(-10, { duration: 50 }),
+        withTiming(10, { duration: 70 }),
+        withTiming(-7, { duration: 60 }),
+        withTiming(7, { duration: 60 }),
+        withTiming(0, { duration: 50 }),
+      );
+    }
+    if (state === 'right') scale.value = withSequence(withSpring(1.07, { damping: 6, stiffness: 400 }), withSpring(1));
+    if (state === 'selected') scale.value = withSequence(withTiming(0.95, { duration: 70 }), withSpring(1, { damping: 8 }));
+  }, [state, x, scale]);
+  return useAnimatedStyle(() => ({ transform: [{ translateX: x.value }, { scale: scale.value }] }));
+}
+
 export function Option({ label, state, onPress, sub }: { label: string; state: OptionState; onPress: () => void; sub?: string }) {
   const palette = {
     idle: { bg: '#fff', border: colors.line, text: colors.ink },
@@ -56,27 +77,30 @@ export function Option({ label, state, onPress, sub }: { label: string; state: O
     wrong: { bg: colors.orangeSoft, border: colors.orange, text: colors.orangeDark },
     disabled: { bg: '#F4EFE5', border: '#EDE5D5', text: '#B8AE9C' },
   }[state];
+  const juice = useJuice(state);
   return (
-    <Pressable
-      accessibilityRole="button"
-      disabled={state === 'disabled'}
-      onPress={() => {
-        tap();
-        onPress();
-      }}
-    >
-      {({ pressed }) => (
-        <View
-          style={[
-            styles.option,
-            { backgroundColor: palette.bg, borderColor: palette.border, transform: [{ translateY: pressed ? 2 : 0 }], borderBottomWidth: pressed ? 2 : 4 },
-          ]}
-        >
-          <Text style={[styles.optionText, { color: palette.text }]}>{label}</Text>
-          {sub ? <Text style={styles.optionSub}>{sub}</Text> : null}
-        </View>
-      )}
-    </Pressable>
+    <Animated.View style={juice}>
+      <Pressable
+        accessibilityRole="button"
+        disabled={state === 'disabled'}
+        onPress={() => {
+          select();
+          onPress();
+        }}
+      >
+        {({ pressed }) => (
+          <View
+            style={[
+              styles.option,
+              { backgroundColor: palette.bg, borderColor: palette.border, transform: [{ translateY: pressed ? 2 : 0 }], borderBottomWidth: pressed ? 2 : 4 },
+            ]}
+          >
+            <Text style={[styles.optionText, { color: palette.text }]}>{label}</Text>
+            {sub ? <Text style={styles.optionSub}>{sub}</Text> : null}
+          </View>
+        )}
+      </Pressable>
+    </Animated.View>
   );
 }
 
@@ -85,7 +109,7 @@ export function Chip({ label, onPress, ghost, disabled }: { label: string; onPre
     <Pressable
       disabled={disabled || ghost}
       onPress={() => {
-        tap();
+        select();
         onPress();
       }}
     >
