@@ -1,0 +1,45 @@
+{
+  "expo": {
+    "name": "Bora!",
+    "slug": "bora-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.rodrigoshez.bora",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "Bora! usa el micrófono para que te grabes y compares tu pronunciación."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#16A34A",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Bora! usa el micrófono para que te grabes y compares tu pronunciación."
+        }
+      ],
+      "expo-sqlite"
+    ],
+    "scheme": "bora",
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
