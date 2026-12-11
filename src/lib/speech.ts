@@ -23,12 +23,36 @@ export type SpeakSpeed = 'normal' | 'slow';
 export async function speak(text: string, speed: SpeakSpeed = 'normal', onDone?: () => void) {
   await findVoice();
   await Speech.stop();
-  Speech.speak(cleanForSpeech(text), {
+  say(cleanForSpeech(text), speed, voiceId, onDone);
+}
+
+/**
+ * Plan B: si iOS rechaza la voz elegida, el audio nunca arranca (y el error no se puede
+ * atrapar desde JS). Si en 1.5 s no empezó, olvidamos esa voz y repetimos con la de
+ * iOS por defecto, que siempre existe.
+ */
+function say(text: string, speed: SpeakSpeed, voice: string | undefined, onDone?: () => void) {
+  let started = false;
+  const fallback = voice
+    ? setTimeout(() => {
+        if (started || voiceId !== voice) return;
+        voiceId = undefined;
+        say(text, speed, undefined, onDone);
+      }, 1500)
+    : undefined;
+  Speech.speak(text, {
     language: 'pt-BR',
-    voice: voiceId,
+    ...(voice ? { voice } : {}),
     rate: speed === 'slow' ? 0.6 : 0.95,
+    onStart: () => {
+      started = true;
+      clearTimeout(fallback);
+    },
     onDone,
-    onStopped: onDone,
+    onStopped: () => {
+      clearTimeout(fallback);
+      onDone?.();
+    },
     onError: onDone,
   });
 }
