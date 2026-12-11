@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { lessons, units } from '../content/index.ts';
+import { pronunciation } from '../content/pronunciation.ts';
 import type { Step } from '../content/types';
 import { personalizeDeep } from '../engine/text.ts';
 
@@ -55,4 +56,9 @@ test('cada palabra trae su pronunciación escrita', () => {
       if (gendered.test(it.pt)) assert.match(it.say, gendered, `${it.id}: la pronunciación debe variar por género`);
     }
   }
+});
+
+test('no hay pronunciaciones de palabras que no existen', () => {
+  const ids = new Set(lessons.flatMap((l) => l.items.map((i) => i.id)));
+  assert.deepEqual(Object.keys(pronunciation).filter((id) => !ids.has(id)), []);
 });
