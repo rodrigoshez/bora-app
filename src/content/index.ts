@@ -3,17 +3,21 @@ import { u02 } from './a1/u02-trabalho.ts';
 import { u03 } from './a1/u03-numeros.ts';
 import { u04 } from './a1/u04-cafe.ts';
 import { u05 } from './a1/u05-dia.ts';
+import { u06 } from './a1/u06-familia.ts';
+import { u07 } from './a1/u07-gostos.ts';
+import { u08 } from './a1/u08-cidade.ts';
+import { u09 } from './a1/u09-fim-de-semana.ts';
 import { pronunciation } from './pronunciation.ts';
 import type { Item, Lesson, Unit } from './types';
 
-export const units: Unit[] = [u01, u02, u03, u04, u05];
+export const units: Unit[] = [u01, u02, u03, u04, u05, u06, u07, u08, u09];
 
 /** Próximas unidades, para que veas hacia dónde vas. */
 export const upcoming = [
-  { emoji: '👨‍👩‍👧', title: 'Tu familia', titlePt: 'Minha família' },
-  { emoji: '❤️', title: 'Lo que te gusta', titlePt: 'Do que você gosta?' },
-  { emoji: '🏙️', title: 'Por la ciudad', titlePt: 'Pela cidade' },
-  { emoji: '🎉', title: 'Fin de semana', titlePt: 'Fim de semana' },
+  { emoji: '🛍️', title: 'A2 · De compras', titlePt: 'Fazendo compras' },
+  { emoji: '🩺', title: 'A2 · Salud y cuerpo', titlePt: 'Saúde' },
+  { emoji: '✈️', title: 'A2 · Viajar por Brasil', titlePt: 'Viajando pelo Brasil' },
+  { emoji: '💼', title: 'A2 · Juntas y correos', titlePt: 'Reuniões e e-mails' },
 ];
 
 export const lessons: Lesson[] = units.flatMap((u) => u.lessons);
