@@ -50,7 +50,7 @@ export const u15: Unit = {
         tip(
           'cultura',
           'Un correo brasileño típico',
-          'Olá, Ana, tudo bem?\n\nSegue em anexo o relatório.\nQualquer dúvida, estou à disposição.\n\nAbraços,\nRodrigo\n\nSaludar con "tudo bem?" incluso por correo es normal.',
+          'Olá, Ana, tudo bem?\n\nSegue em anexo o relatório.\nQualquer dúvida, estou à disposição.\n\nAbraços,\n{name}\n\nSaludar con "tudo bem?" incluso por correo es normal.',
         ),
         toEs('Segue em anexo a apresentação.', ['Adjunto la presentación.', 'Sigue la presentación anexa.', 'Seguiré con la presentación.']),
         toPt('Quedo en espera de tu respuesta.', ['Fico no aguardo da sua resposta.', 'Fico em espera da sua resposta.', 'Fico aguardo de sua resposta.']),

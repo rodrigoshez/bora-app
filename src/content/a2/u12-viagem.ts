@@ -48,7 +48,7 @@ export const u12: Unit = {
       ],
       [
         tip('cultura', 'Senha', '"Senha" es contraseña o PIN: la del wifi, la de tu tarjeta, la de una app. En el banco te piden "digite a sua senha".'),
-        toPt('Tengo una reservación a nombre de Rodrigo.', ['Tenho uma reserva no nome de Rodrigo.', 'Tenho uma reservação no nome de Rodrigo.', 'Sou uma reserva de Rodrigo.']),
+        toPt('Tengo una reservación a nombre de {name}.', ['Tenho uma reserva no nome de {name}.', 'Tenho uma reservação no nome de {name}.', 'Sou uma reserva de {name}.']),
         toEs('Qual é a senha do wi-fi?', ['¿Cuál es la contraseña del wifi?', '¿Cuál es la señal del wifi?', '¿Hay wifi?']),
         fill('O café da manhã está ___?', '¿El desayuno está incluido?', ['incluso', 'incluído no', 'inclui']),
         match(['quarto', 'habitación'], ['chave', 'llave'], ['senha', 'contraseña'], ['reserva', 'reservación']),
