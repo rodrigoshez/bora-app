@@ -1,7 +1,8 @@
 import * as Speech from 'expo-speech';
-import { pickVoice } from '@/engine/voice';
+import { pickVoice, voiceLabel, type VoiceInfo } from '@/engine/voice';
 
 let voiceId: string | undefined;
+let chosen: VoiceInfo | undefined;
 let voiceLookup: Promise<void> | undefined;
 
 /**
@@ -9,13 +10,21 @@ let voiceLookup: Promise<void> | undefined;
  * En iOS las voces "Mejoradas" (Enhanced/Premium) suenan mucho más naturales:
  * se descargan en Ajustes → Accesibilidad → Contenido leído → Voces → Português (Brasil).
  */
-function findVoice() {
+function findVoice(refresh = false) {
+  if (refresh) voiceLookup = undefined;
   voiceLookup ??= Speech.getAvailableVoicesAsync()
     .then((voices) => {
-      voiceId = pickVoice(voices);
+      chosen = pickVoice(voices);
+      voiceId = chosen?.identifier;
     })
     .catch(() => {});
   return voiceLookup;
+}
+
+/** Nombre de la voz que se está usando (vuelve a buscar por si descargaste una nueva). */
+export async function currentVoiceLabel() {
+  await findVoice(true);
+  return voiceLabel(voiceId ? chosen : undefined);
 }
 
 export type SpeakSpeed = 'normal' | 'slow';
@@ -37,6 +46,7 @@ function say(text: string, speed: SpeakSpeed, voice: string | undefined, onDone?
     ? setTimeout(() => {
         if (started || voiceId !== voice) return;
         voiceId = undefined;
+        chosen = undefined;
         say(text, speed, undefined, onDone);
       }, 1500)
     : undefined;

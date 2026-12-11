@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button } from '@/components/Button';
@@ -8,6 +8,7 @@ import { Mascot } from '@/components/Mascot';
 import { ProgressBar } from '@/components/ProgressBar';
 import { lessons, units } from '@/content';
 import { lastWeek, stats } from '@/engine/progress';
+import { currentVoiceLabel, speak } from '@/lib/speech';
 import { resetAll, update, useAppState } from '@/lib/store';
 import { colors, radius } from '@/theme';
 
@@ -19,6 +20,11 @@ export default function Profile() {
   const week = lastWeek(state);
   const maxMin = Math.max(state.profile.goal, ...week.map((d) => d.minutes));
   const [confirmReset, setConfirmReset] = useState(false);
+  const [voice, setVoice] = useState('…');
+
+  useEffect(() => {
+    currentVoiceLabel().then(setVoice);
+  }, []);
 
   const a1Done = lessons.filter((l) => state.completed[l.id]).length;
   const achievements = [
@@ -121,11 +127,24 @@ export default function Profile() {
         </View>
 
         <View style={[styles.card, { backgroundColor: colors.blueSoft, borderColor: colors.blueSoft }]}>
-          <Text style={styles.h3}>🎧 Consejo: mejora la voz</Text>
+          <Text style={styles.h3}>🎧 Voz</Text>
           <Text style={styles.body}>
-            En tu iPhone ve a Ajustes → Accesibilidad → Contenido leído → Voces → Português (Brasil) y descarga una voz “Mejorada” (por ejemplo Luciana). Bora! la usará
-            automáticamente y sonará mucho más natural.
+            Usando: <Text style={{ fontWeight: '900' }}>{voice}</Text>
           </Text>
+          <Button
+            title="Probar voz"
+            variant="blue"
+            onPress={async () => {
+              setVoice(await currentVoiceLabel());
+              speak('Oi! Tudo bem? Eu sou o Tuca. Vamos aprender português juntos!');
+            }}
+          />
+          <Text style={styles.body}>
+            Para que suene natural, descarga la voz Luciana en versión Premium o Mejorada (pesa unos cientos de MB, mejor con Wi-Fi):
+          </Text>
+          <Text style={styles.small}>🇲🇽 Ajustes → Accesibilidad → Contenido leído → Voces → Portugués → Luciana</Text>
+          <Text style={styles.small}>🇺🇸 Settings → Accessibility → Spoken Content → Voices → Portuguese → Luciana</Text>
+          <Text style={styles.small}>Después toca “Probar voz”: debe decir Premium o Mejorada.</Text>
         </View>
 
         {confirmReset ? (

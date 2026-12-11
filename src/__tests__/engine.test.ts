@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { finishLesson, finishReview, currentStreak, dueCards, hydrate, initialState } from '../engine/progress.ts';
 import { addDays, newCard, review } from '../engine/srs.ts';
 import { check, personalize, tokenize } from '../engine/text.ts';
-import { pickVoice } from '../engine/voice.ts';
+import { pickVoice, voiceLabel } from '../engine/voice.ts';
 
 test('personalize resuelve género y nombre', () => {
   assert.equal(personalize('Obrigad{o|a}, {name}!', { name: 'Ana', gender: 'f' }), 'Obrigada, Ana!');
@@ -71,13 +71,17 @@ test('hydrate tolera datos corruptos o viejos', () => {
   assert.equal(s.profile.goal, 30);
 });
 
-test('pickVoice evita voces compactas y usa la de iOS por defecto si no hay mejorada', () => {
-  const luciana = { identifier: 'com.apple.voice.super-compact.pt-BR.Luciana', language: 'pt-BR', quality: 'Default' };
-  assert.equal(pickVoice([luciana]), undefined);
-  assert.equal(pickVoice([{ ...luciana, quality: 'Enhanced' }]), undefined);
-  const enhanced = { identifier: 'com.apple.voice.enhanced.pt-BR.Luciana', language: 'pt-BR', quality: 'Enhanced' };
-  const premium = { identifier: 'com.apple.voice.premium.pt-BR.Luciana', language: 'pt-BR', quality: 'Enhanced' };
-  const portugal = { identifier: 'com.apple.voice.enhanced.pt-PT.Joana', language: 'pt-PT', quality: 'Enhanced' };
-  assert.equal(pickVoice([luciana, enhanced, portugal]), enhanced.identifier);
-  assert.equal(pickVoice([enhanced, premium]), premium.identifier);
+test('pickVoice prefiere Premium, luego Mejorada, y nunca una compacta', () => {
+  const v = (identifier: string, quality = 'Default', language = 'pt-BR') => ({ identifier, quality, language, name: 'Luciana' });
+  const compact = v('com.apple.voice.super-compact.pt-BR.Luciana');
+  const enhanced = v('com.apple.voice.enhanced.pt-BR.Luciana', 'Enhanced');
+  // expo-speech reporta las Premium como "Default"
+  const premium = v('com.apple.voice.premium.pt-BR.Luciana');
+  const portugal = v('com.apple.voice.premium.pt-PT.Joana', 'Default', 'pt-PT');
+  assert.equal(pickVoice([compact]), undefined);
+  assert.equal(pickVoice([v('com.apple.voice.super-compact.pt-BR.Luciana', 'Enhanced')]), undefined);
+  assert.equal(pickVoice([compact, enhanced, portugal])?.identifier, enhanced.identifier);
+  assert.equal(pickVoice([compact, enhanced, premium])?.identifier, premium.identifier);
+  assert.equal(voiceLabel(premium), 'Luciana (Premium)');
+  assert.equal(voiceLabel(undefined), 'Voz básica de iOS');
 });
