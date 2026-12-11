@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
+import { currentLevel } from '@/content';
 import { stats } from '@/engine/progress';
 import { useAppState } from '@/lib/store';
 import { colors, radius, fonts } from '@/theme';
@@ -15,7 +16,7 @@ export function TopBar() {
   return (
     <View style={styles.wrap}>
       <View style={styles.row}>
-        <Pill emoji="🇧🇷" text="A1" color={colors.green} />
+        <Pill emoji="🇧🇷" text={currentLevel(state.completed)} color={colors.green} />
         <Pill emoji="🔥" text={`${s.streak}`} color={s.streak > 0 ? colors.orange : colors.lockedDark} alive={s.streak > 0} dim={s.streak === 0} />
         <Pill emoji="⭐" text={`${state.xp}`} color={colors.yellowDark} />
         <Pill emoji="🧠" text={`${s.words}`} color={colors.purple} />

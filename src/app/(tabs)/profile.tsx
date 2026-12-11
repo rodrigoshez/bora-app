@@ -6,7 +6,7 @@ import { Button } from '@/components/Button';
 import { Option } from '@/components/exercises/shared';
 import { Mascot } from '@/components/Mascot';
 import { ProgressBar } from '@/components/ProgressBar';
-import { lessons, units } from '@/content';
+import { currentLevel, lessons, levelInfo, levelProgress, units } from '@/content';
 import { lastWeek, stats } from '@/engine/progress';
 import { currentVoiceLabel, speak } from '@/lib/speech';
 import { resetAll, update, useAppState } from '@/lib/store';
@@ -26,7 +26,10 @@ export default function Profile() {
     currentVoiceLabel().then(setVoice);
   }, []);
 
-  const a1Done = lessons.filter((l) => state.completed[l.id]).length;
+  const totalDone = lessons.filter((l) => state.completed[l.id]).length;
+  const progress = levelProgress(state.completed);
+  const level = currentLevel(state.completed);
+  const levelDone = (lv: string) => progress.some((p) => p.level === lv && p.done === p.total);
   const achievements = [
     { emoji: '👣', title: 'Primer paso', desc: 'Completa tu primera lección', got: s.lessons >= 1 },
     { emoji: '👋', title: 'Ya me presento', desc: 'Termina la unidad 1', got: units[0].lessons.every((l) => state.completed[l.id]) },
@@ -36,6 +39,10 @@ export default function Profile() {
     { emoji: '⏱️', title: '10 horas', desc: 'Estudia 600 minutos en total', got: s.totalMinutes >= 600 },
     { emoji: '🏆', title: 'Misionero', desc: 'Completa 3 misiones', got: lessons.filter((l) => l.mission && state.completed[l.id]).length >= 3 },
     { emoji: '🗓️', title: 'Un mes seguido', desc: 'Racha de 30 días', got: state.streak.best >= 30 },
+    { emoji: '🌱', title: 'A1 completo', desc: 'Termina el nivel básico', got: levelDone('A1') },
+    { emoji: '🌿', title: 'A2 completo', desc: 'Termina el nivel elemental', got: levelDone('A2') },
+    { emoji: '🌳', title: '¡Meta B1!', desc: 'Termina el nivel intermedio', got: levelDone('B1') },
+    { emoji: '💼', title: 'Listo para la entrevista', desc: 'Completa la misión de entrevista', got: Boolean(state.completed['b1-u16-m']) },
   ];
 
   return (
@@ -50,14 +57,25 @@ export default function Profile() {
         </View>
 
         <View style={styles.card}>
-          <Text style={styles.h3}>Tu avance en A1 (meta: B1)</Text>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-            <Text style={styles.level}>A1</Text>
-            <ProgressBar value={a1Done / lessons.length} />
-            <Text style={styles.levelNext}>{Math.round((a1Done / lessons.length) * 100)}%</Text>
-          </View>
+          <Text style={styles.h3}>Tu camino a B1</Text>
+          {progress.map((p) => {
+            const info = levelInfo[p.level];
+            const complete = p.done === p.total;
+            return (
+              <View key={p.level} style={{ gap: 4 }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                  <Text style={[styles.level, p.level === level && !complete ? null : styles.levelDim]}>
+                    {info.emoji} {p.level}
+                  </Text>
+                  <ProgressBar value={p.done / p.total} color={complete ? colors.green : undefined} />
+                  <Text style={styles.levelNext}>{complete ? '✅' : `${Math.round((p.done / p.total) * 100)}%`}</Text>
+                </View>
+                {p.level === level ? <Text style={styles.small}>Al terminarlo: {info.can}</Text> : null}
+              </View>
+            );
+          })}
           <Text style={styles.small}>
-            {a1Done} de {lessons.length} lecciones disponibles
+            {totalDone} de {lessons.length} lecciones
           </Text>
         </View>
 
@@ -202,6 +220,7 @@ const styles = StyleSheet.create({
   body: { fontSize: 15, fontFamily: fonts.w600, color: colors.ink, lineHeight: 21 },
   small: { fontSize: 13, fontFamily: fonts.w600, color: colors.inkSoft },
   level: { fontSize: 18, fontFamily: fonts.w900, color: colors.green },
+  levelDim: { color: colors.inkSoft },
   levelNext: { fontSize: 15, fontFamily: fonts.w900, color: colors.inkSoft },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   stat: { width: '31%', flexGrow: 1, backgroundColor: '#fff', borderRadius: radius.md, borderWidth: 2, borderColor: colors.line, padding: 10, alignItems: 'center' },

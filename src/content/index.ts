@@ -66,3 +66,29 @@ export function nextLesson(completed: Record<string, unknown>) {
   return lessons.find((l) => !completed[l.id]);
 }
 
+export type Level = Unit['level'];
+
+/** Nombre y emoji de cada nivel, para los separadores del camino y el perfil. */
+export const levelInfo: Record<Level, { emoji: string; name: string; can: string }> = {
+  A1: { emoji: '🌱', name: 'Básico', can: 'Presentarte, pedir en un café y contar tu día.' },
+  A2: { emoji: '🌿', name: 'Elemental', can: 'Comprar, viajar, ir al médico y escribir correos.' },
+  B1: { emoji: '🌳', name: 'Intermedio', can: 'Hacer una entrevista, opinar y trabajar en un equipo brasileño.' },
+  B2: { emoji: '🚀', name: 'Intermedio alto', can: 'Muy pronto.' },
+};
+
+/** Niveles que tienen contenido, en orden. */
+export const levels: Level[] = [...new Set(units.map((u) => u.level))];
+
+/** Tu nivel actual: el de la próxima lección (o el último, si ya terminaste todo). */
+export function currentLevel(completed: Record<string, unknown>): Level {
+  const next = nextLesson(completed);
+  return (next ? getUnitOfLesson(next.id)?.level : units.at(-1)?.level) ?? 'A1';
+}
+
+/** Lecciones completadas por nivel. */
+export function levelProgress(completed: Record<string, unknown>) {
+  return levels.map((level) => {
+    const ls = units.filter((u) => u.level === level).flatMap((u) => u.lessons);
+    return { level, total: ls.length, done: ls.filter((l) => completed[l.id]).length };
+  });
+}

@@ -1,12 +1,12 @@
 import { router } from 'expo-router';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { type LayoutChangeEvent, Pressable, ScrollView, type ScrollViewInstance, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeIn, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withSpring, withTiming } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Mascot } from '@/components/Mascot';
 import { ProgressBar } from '@/components/ProgressBar';
 import { TopBar } from '@/components/TopBar';
-import { isUnlocked, nextLesson, units, upcoming } from '@/content';
+import { isUnlocked, levelInfo, nextLesson, units, upcoming } from '@/content';
 import type { Lesson } from '@/content/types';
 import { miss, tap, unlock } from '@/lib/feedback';
 import { useAppState } from '@/lib/store';
@@ -21,6 +21,16 @@ export default function Home() {
   // Cuando terminas una lección y se desbloquea la siguiente: "pop" y sonido de desbloqueo.
   const [prevNext, setPrevNext] = useState(next?.id);
   const [justUnlocked, setJustUnlocked] = useState<string | undefined>();
+  // Al abrir, baja solo hasta la unidad donde vas.
+  const scroller = useRef<ScrollViewInstance>(null);
+  const scrolled = useRef(false);
+  const currentUnit = next && units.find((u) => u.lessons.some((l) => l.id === next.id))?.id;
+  const onUnitLayout = (id: string) => (e: LayoutChangeEvent) => {
+    if (scrolled.current || id !== currentUnit) return;
+    scrolled.current = true;
+    const y = e.nativeEvent.layout.y;
+    if (y > 0) setTimeout(() => scroller.current?.scrollTo({ y: Math.max(0, y - 12), animated: false }), 0);
+  };
   if (prevNext !== next?.id) {
     setPrevNext(next?.id);
     setJustUnlocked(next?.id);
@@ -34,12 +44,23 @@ export default function Home() {
   return (
     <SafeAreaView style={styles.screen} edges={['top']}>
       <TopBar />
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView ref={scroller} contentContainerStyle={styles.content}>
         {units.map((u, ui) => {
           const pal = unitPalette[ui % unitPalette.length];
           const done = u.lessons.filter((l) => state.completed[l.id]).length;
           return (
-            <View key={u.id} style={{ marginBottom: 28 }}>
+            <View key={u.id} style={{ marginBottom: 28 }} onLayout={onUnitLayout(u.id)}>
+              {ui === 0 || units[ui - 1].level !== u.level ? (
+                <View style={styles.levelBanner}>
+                  <Text style={styles.levelEmoji}>{levelInfo[u.level].emoji}</Text>
+                  <View style={{ flex: 1 }}>
+                    <Text style={styles.levelTitle}>
+                      Nivel {u.level} · {levelInfo[u.level].name}
+                    </Text>
+                    <Text style={styles.levelCan}>{levelInfo[u.level].can}</Text>
+                  </View>
+                </View>
+              ) : null}
               <View style={[styles.unit, { backgroundColor: pal.main, borderColor: pal.dark }]}>
                 <View style={styles.unitBlobA} />
                 <View style={styles.unitBlobB} />
@@ -188,6 +209,10 @@ const styles = StyleSheet.create({
   startText: { fontFamily: fonts.w900, letterSpacing: 1 },
   mascot: { position: 'absolute', top: 20 },
   soon: { fontSize: 18, fontFamily: fonts.w900, color: colors.inkSoft, marginBottom: 10 },
+  levelBanner: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 14, paddingVertical: 4 },
+  levelEmoji: { fontSize: 34 },
+  levelTitle: { fontFamily: fonts.w900, fontSize: 20, color: colors.ink },
+  levelCan: { fontFamily: fonts.w600, fontSize: 14, color: colors.inkSoft },
   upcoming: { backgroundColor: '#F1EADC', borderRadius: radius.md, padding: 14, marginBottom: 8 },
   upcomingText: { fontFamily: fonts.w700, color: colors.lockedDark, fontSize: 16 },
 });
