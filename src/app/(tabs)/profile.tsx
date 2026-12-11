@@ -42,6 +42,7 @@ export default function Profile() {
     { emoji: '🌱', title: 'A1 completo', desc: 'Termina el nivel básico', got: levelDone('A1') },
     { emoji: '🌿', title: 'A2 completo', desc: 'Termina el nivel elemental', got: levelDone('A2') },
     { emoji: '🌳', title: '¡Meta B1!', desc: 'Termina el nivel intermedio', got: levelDone('B1') },
+    { emoji: '🚀', title: '¡B2!', desc: 'Termina el nivel intermedio alto', got: levelDone('B2') },
     { emoji: '💼', title: 'Listo para la entrevista', desc: 'Completa la misión de entrevista', got: Boolean(state.completed['b1-u16-m']) },
   ];
 
@@ -57,7 +58,7 @@ export default function Profile() {
         </View>
 
         <View style={styles.card}>
-          <Text style={styles.h3}>Tu camino a B1</Text>
+          <Text style={styles.h3}>Tu camino a B2</Text>
           {progress.map((p) => {
             const info = levelInfo[p.level];
             const complete = p.done === p.total;
@@ -70,7 +71,7 @@ export default function Profile() {
                   <ProgressBar value={p.done / p.total} color={complete ? colors.green : undefined} />
                   <Text style={styles.levelNext}>{complete ? '✅' : `${Math.round((p.done / p.total) * 100)}%`}</Text>
                 </View>
-                {p.level === level ? <Text style={styles.small}>Al terminarlo: {info.can}</Text> : null}
+                {p.level === level && !complete ? <Text style={styles.small}>Al terminarlo: {info.can}</Text> : null}
               </View>
             );
           })}

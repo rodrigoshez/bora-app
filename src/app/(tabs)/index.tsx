@@ -99,7 +99,15 @@ export default function Home() {
           );
         })}
 
-        <Text style={styles.soon}>Próximamente</Text>
+        {!next ? (
+          <View style={styles.finished}>
+            <Mascot size={110} mood="happy" />
+            <Text style={styles.finishedTitle}>¡Terminaste todo el curso!</Text>
+            <Text style={styles.finishedText}>Sigue con tus repasos diarios para no olvidar nada. Parabéns! 🇧🇷</Text>
+          </View>
+        ) : null}
+
+        {upcoming.length ? <Text style={styles.soon}>Próximamente</Text> : null}
         {upcoming.map((u) => (
           <View key={u.title} style={styles.upcoming}>
             <Text style={styles.upcomingText}>
@@ -209,6 +217,9 @@ const styles = StyleSheet.create({
   startText: { fontFamily: fonts.w900, letterSpacing: 1 },
   mascot: { position: 'absolute', top: 20 },
   soon: { fontSize: 18, fontFamily: fonts.w900, color: colors.inkSoft, marginBottom: 10 },
+  finished: { alignItems: 'center', gap: 8, backgroundColor: colors.yellowSoft, borderRadius: radius.lg, padding: 20, marginBottom: 20 },
+  finishedTitle: { fontFamily: fonts.w900, fontSize: 22, color: colors.ink, textAlign: 'center' },
+  finishedText: { fontFamily: fonts.w600, fontSize: 15, color: colors.inkSoft, textAlign: 'center' },
   levelBanner: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 14, paddingVertical: 4 },
   levelEmoji: { fontSize: 34 },
   levelTitle: { fontFamily: fonts.w900, fontSize: 20, color: colors.ink },
