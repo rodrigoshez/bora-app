@@ -86,5 +86,4 @@ lesson('a1-u06-l1', 'Tu familia', [
 - [x] A2: compras, salud, viajes, casa, infancia, juntas y correos
 - [x] B1: entrevista, opinar, equipo tech, planes y deseos, imprevistos, jerga brasileña
 - [ ] B2
-- [ ] B1 con enfoque laboral: entrevistas, juntas, correos
 - [ ] Extras: conversación con IA, recomendaciones de series y podcasts, notificaciones de racha
