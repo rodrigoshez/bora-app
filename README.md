@@ -55,7 +55,7 @@ Después aparece en TestFlight y puedes instalarla como cualquier app. El `bundl
 src/
   app/            Pantallas (Expo Router): pestañas, lección, repaso, onboarding
   components/     UI: botones, Tuca, reproductor de lecciones, ejercicios
-  content/        Cursos: tipos, mini-DSL y unidades por nivel (a1/, a2/, b1/)
+  content/        Cursos: tipos, mini-DSL y unidades por nivel (a1/, a2/, b1/, b2/)
   engine/         Lógica pura y probada: progreso, racha, repaso espaciado, comparación de respuestas
   lib/            Voz, vibración, guardado local
   theme/          Colores y tipografía
@@ -85,5 +85,5 @@ lesson('a1-u06-l1', 'Tu familia', [
 - [x] A1 completo: familia, gustos, ciudad, fin de semana
 - [x] A2: compras, salud, viajes, casa, infancia, juntas y correos
 - [x] B1: entrevista, opinar, equipo tech, planes y deseos, imprevistos, jerga brasileña
-- [ ] B2
+- [x] B2: noticias, presentar y negociar, cultura, escritura formal, matices, debate y feedback
 - [ ] Extras: conversación con IA, recomendaciones de series y podcasts, notificaciones de racha
