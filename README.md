@@ -76,12 +76,13 @@ lesson('a1-u06-l1', 'Tu familia', [
 ```
 
 - `{o|a}` se vuelve la forma de tu perfil (obrigad{o|a}) y `{name}` tu nombre.
+- Cada palabra nueva necesita su pronunciación escrita en `src/content/pronunciation.ts` (mismo id).
 - `npm test` revisa que no haya ids repetidos, opciones duplicadas, huecos mal puestos ni diálogos sin una única respuesta correcta.
 
 ## Plan
 
 - [x] Base de la app y unidades A1 1 a 5
-- [ ] A1 completo: familia, gustos, ciudad, fin de semana
+- [x] A1 completo: familia, gustos, ciudad, fin de semana
 - [ ] A2
 - [ ] B1 con enfoque laboral: entrevistas, juntas, correos
 - [ ] Extras: conversación con IA, recomendaciones de series y podcasts, notificaciones de racha
