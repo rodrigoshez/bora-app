@@ -43,7 +43,7 @@ export default function Onboarding() {
         <Animated.View key={step} entering={FadeInRight.duration(250)} style={styles.body}>
           {step === 0 ? (
             <View style={styles.center}>
-              <Mascot size={200} mood="cheer" />
+              <Mascot size={200} mood="cheer" talk />
               <Text style={styles.brand}>Bora!</Text>
               <Text style={styles.lead}>Portugués de Brasil, pensado para quien ya habla español.</Text>
             </View>
@@ -51,7 +51,7 @@ export default function Onboarding() {
 
           {step === 1 ? (
             <View style={{ gap: 24 }}>
-              <Bubble>
+              <Bubble talk>
                 <Text style={styles.say}>Oi! Eu sou o Tuca. 🦜{'\n'}¿Cómo te llamas?</Text>
               </Bubble>
               <TextInput
@@ -107,7 +107,15 @@ export default function Onboarding() {
         </Animated.View>
 
         <View style={styles.footer}>
-          {step === 0 ? <Button title="¡Bora!" onPress={() => setStep(1)} /> : null}
+          {step === 0 ? (
+            <Button
+              title="¡Bora!"
+              onPress={() => {
+                setStep(1);
+                speak('Oi! Eu sou o Tuca!');
+              }}
+            />
+          ) : null}
           {step === 1 ? <Button title="Continuar" disabled={!name.trim()} onPress={() => setStep(2)} /> : null}
           {step === 2 ? <Button title="Continuar" disabled={!gender} onPress={() => setStep(3)} /> : null}
           {step === 3 ? <Button title="Empezar a aprender" onPress={finish} /> : null}

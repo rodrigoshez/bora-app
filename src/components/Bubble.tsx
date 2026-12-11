@@ -4,10 +4,10 @@ import { colors, radius } from '@/theme';
 import { Mascot, type Mood } from './Mascot';
 
 /** Tuca hablando: mascota a la izquierda y globo de diálogo a la derecha. */
-export function Bubble({ children, mood = 'happy', size = 84 }: { children: ReactNode; mood?: Mood; size?: number }) {
+export function Bubble({ children, mood = 'happy', size = 84, talk }: { children: ReactNode; mood?: Mood; size?: number; talk?: boolean }) {
   return (
     <View style={styles.row}>
-      <Mascot size={size} mood={mood} />
+      <Mascot size={size} mood={mood} talk={talk} />
       <View style={styles.bubble}>
         <View style={styles.tail} />
         {children}

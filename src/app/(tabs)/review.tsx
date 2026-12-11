@@ -31,7 +31,7 @@ export default function Review() {
       <ScrollView contentContainerStyle={styles.content}>
         <Text style={styles.title}>Repaso 🧠</Text>
 
-        <Bubble mood={due.length ? 'think' : 'happy'}>
+        <Bubble mood={cards.length === 0 ? 'sleep' : due.length ? 'think' : 'cheer'}>
           <Text style={styles.say}>
             {cards.length === 0
               ? 'Cuando completes tu primera lección, aquí aparecerán las palabras para repasar.'

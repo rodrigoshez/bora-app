@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { BridgeTag } from '@/components/exercises/shared';
+import { Mascot } from '@/components/Mascot';
 import { units } from '@/content';
 import { normalize, personalize } from '@/engine/text';
 import { speak } from '@/lib/speech';
@@ -36,7 +37,10 @@ export default function Phrases() {
       </View>
       <ScrollView contentContainerStyle={styles.content}>
         {groups.length === 0 ? (
-          <Text style={styles.empty}>{q ? 'Nada por aquí 🤔' : 'Las frases que aprendas aparecerán aquí para que las tengas a mano.'}</Text>
+          <View style={{ alignItems: 'center', gap: 8, marginTop: 30 }}>
+            <Mascot size={120} mood={q ? 'think' : 'sleep'} />
+            <Text style={styles.empty}>{q ? 'Nada por aquí 🤔' : 'Las frases que aprendas aparecerán aquí para que las tengas a mano.'}</Text>
+          </View>
         ) : null}
         {groups.map(({ unit, items }) => (
           <View key={unit.id} style={{ gap: 8 }}>
@@ -80,7 +84,7 @@ const styles = StyleSheet.create({
   title: { fontSize: 30, fontWeight: '900', color: colors.ink },
   search: { backgroundColor: '#fff', borderRadius: radius.md, borderWidth: 2, borderColor: colors.line, padding: 12, fontSize: 16, color: colors.ink },
   content: { padding: 20, paddingTop: 8, gap: 20, paddingBottom: 60 },
-  empty: { fontSize: 16, color: colors.inkSoft, fontWeight: '600', textAlign: 'center', marginTop: 40 },
+  empty: { fontSize: 16, color: colors.inkSoft, fontWeight: '600', textAlign: 'center' },
   h2: { fontSize: 18, fontWeight: '900', color: colors.ink },
   card: { backgroundColor: '#fff', borderRadius: radius.md, borderWidth: 2, borderColor: colors.line, padding: 12, gap: 10 },
   cardRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },

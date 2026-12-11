@@ -29,6 +29,21 @@ export async function currentVoiceLabel() {
 
 export type SpeakSpeed = 'normal' | 'slow';
 
+// Aviso de "está hablando" para que Tuca mueva el pico al ritmo del audio.
+let speaking = false;
+const speakingListeners = new Set<(v: boolean) => void>();
+function setSpeaking(v: boolean) {
+  if (speaking === v) return;
+  speaking = v;
+  speakingListeners.forEach((l) => l(v));
+}
+export function onSpeakingChange(l: (v: boolean) => void) {
+  speakingListeners.add(l);
+  return () => {
+    speakingListeners.delete(l);
+  };
+}
+
 export async function speak(text: string, speed: SpeakSpeed = 'normal', onDone?: () => void) {
   await findVoice();
   await Speech.stop();
@@ -57,13 +72,21 @@ function say(text: string, speed: SpeakSpeed, voice: string | undefined, onDone?
     onStart: () => {
       started = true;
       clearTimeout(fallback);
+      setSpeaking(true);
     },
-    onDone,
-    onStopped: () => {
-      clearTimeout(fallback);
+    onDone: () => {
+      setSpeaking(false);
       onDone?.();
     },
-    onError: onDone,
+    onStopped: () => {
+      clearTimeout(fallback);
+      setSpeaking(false);
+      onDone?.();
+    },
+    onError: () => {
+      setSpeaking(false);
+      onDone?.();
+    },
   });
 }
 
