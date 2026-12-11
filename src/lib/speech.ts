@@ -1,19 +1,18 @@
 import * as Speech from 'expo-speech';
+import { pickVoice } from '@/engine/voice';
 
 let voiceId: string | undefined;
 let voiceLookup: Promise<void> | undefined;
 
 /**
- * Elige la mejor voz de portugués de Brasil instalada en el teléfono.
+ * Elige la mejor voz de portugués de Brasil instalada en el teléfono (ver `pickVoice`).
  * En iOS las voces "Mejoradas" (Enhanced/Premium) suenan mucho más naturales:
  * se descargan en Ajustes → Accesibilidad → Contenido leído → Voces → Português (Brasil).
  */
 function findVoice() {
   voiceLookup ??= Speech.getAvailableVoicesAsync()
     .then((voices) => {
-      const br = voices.filter((v) => v.language?.toLowerCase().replace('_', '-') === 'pt-br');
-      const best = br.find((v) => v.quality === Speech.VoiceQuality.Enhanced) ?? br[0];
-      voiceId = best?.identifier;
+      voiceId = pickVoice(voices);
     })
     .catch(() => {});
   return voiceLookup;
