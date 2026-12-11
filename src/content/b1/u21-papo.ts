@@ -1,0 +1,111 @@
+import { build, dialogue, ex, fill, item, lesson, listen, match, me, npc, speak, tip, toEs, toPt, type } from '../dsl.ts';
+import type { Unit } from '../types';
+
+export const u21: Unit = {
+  id: 'b1-u21',
+  level: 'B1',
+  emoji: '🇧🇷',
+  title: 'Hablar como brasileño',
+  titlePt: 'Papo de brasileiro',
+  goal: 'Entender y usar las muletillas, la jerga y las expresiones que se oyen en la calle.',
+  lessons: [
+    lesson(
+      'b1-u21-l1',
+      'Muletillas',
+      [
+        item('ne', 'né?', '¿no? / ¿verdad?', 'De "não é?". Lo vas a oír en cada frase.', 'cultura'),
+        item('tipo', 'tipo…', 'como que… / o sea…', 'Igual que el "tipo" o "como que" en México.', 'cultura'),
+        item('cara', 'cara', 'güey / bro', '"Cara" = tipo, wey. "Nossa, cara!"', 'trampa'),
+        item('nossa', 'Nossa!', '¡No manches! / ¡Wow!', 'De "Nossa Senhora". Sorpresa, buena o mala.', 'cultura'),
+        item('entao', 'Então…', 'Entonces… / Pues…', 'Para empezar a contar algo.', 'facil'),
+        item('sabe', 'sabe?', '¿sabes?', '', 'facil'),
+      ],
+      [
+        tip(
+          'cultura',
+          'Las muletillas brasileñas',
+          'né? = ¿verdad?\ntipo = como que\ncara = güey\nnossa! = ¡no manches!\nentão… = pues…\n\n"Então, cara, tipo… foi muito legal, sabe?"',
+        ),
+        toEs('Nossa, cara! Que legal!', ['¡No manches, güey! ¡Qué padre!', '¡Nuestra cara! ¡Qué legal!', '¡Qué cara tan legal!']),
+        fill('Está calor hoje, ___?', 'Hace calor hoy, ¿verdad?', ['né', 'nem', 'é']),
+        match(['né?', '¿verdad?'], ['cara', 'güey'], ['nossa!', '¡wow!'], ['tipo', 'como que']),
+        listen('Então, tipo, eu cheguei tarde, sabe?', 'Pues, como que llegué tarde, ¿sabes?', ['cara', 'cedo']),
+        speak('Nossa, cara, que dia!', '¡No manches, güey, qué día!'),
+      ],
+    ),
+    lesson(
+      'b1-u21-l2',
+      'Jerga de todos los días',
+      [
+        item('valeu', 'Valeu!', '¡Gracias! / ¡Va!', '', 'cultura'),
+        item('beleza', 'Beleza?', '¿Todo bien? / ¿Va?', '"Beleza" literal es belleza, pero se usa como "¿va?" o "todo bien".', 'trampa'),
+        item('de-boa', 'De boa.', 'Tranqui. / Sin bronca.', '', 'cultura'),
+        item('legal-demais', 'Demais!', '¡Increíble!', '"Demais" = demasiado… y también "lo máximo".', 'trampa'),
+        item('mo', 'mó / muito', 'bien / muy', '"Mó calor" = un calorón. Muy de São Paulo y Río.', 'cultura'),
+        item('rolar', 'Vai rolar?', '¿Se arma? / ¿Va a haber?', '"Rolar" = pasar, haber. "Rolou um clima" = hubo química.', 'cultura'),
+      ],
+      [
+        tip(
+          'cultura',
+          'Beleza, valeu, de boa',
+          'Un chat típico:\n— E aí, beleza?\n— Beleza! Vai rolar o futebol hoje?\n— Vai! Às oito.\n— Fechou, valeu!\n— De boa!',
+        ),
+        toEs('Vai rolar churrasco no sábado?', ['¿Se arma carne asada el sábado?', '¿Va a rodar la carne el sábado?', '¿Hiciste carne asada el sábado?']),
+        toPt('¡Gracias, güey!', ['Valeu, cara!', 'Beleza, cara!', 'Vale, cara!']),
+        fill('— Beleza? — ___!', '— ¿Todo bien? — ¡Todo bien!', ['Beleza', 'Bonita', 'Belo']),
+        match(['valeu', 'gracias'], ['de boa', 'tranqui'], ['demais', 'increíble'], ['rolar', 'armarse']),
+        listen('O show foi demais! Valeu pelo convite.', '¡El concierto estuvo increíble! Gracias por la invitación.', ['beleza', 'rolou']),
+        build('¡Gracias por la invitación!', 'Valeu pelo convite!', ['para', 'obrigado']),
+        speak('E aí, beleza? Vai rolar o futebol hoje?', '¿Qué onda, todo bien? ¿Se arma el fútbol hoy?'),
+      ],
+    ),
+    lesson(
+      'b1-u21-l3',
+      'Expresiones',
+      [
+        item('pagar-mico', 'pagar mico', 'hacer el oso', 'Literal: "pagar mono".', 'cultura'),
+        item('cair-a-ficha', 'Caiu a ficha.', 'Me cayó el veinte.', '¡Casi igual que en México! Ficha de teléfono público.', 'facil'),
+        item('encher-o-saco', 'encher o saco', 'dar lata / molestar', 'Informal.', 'cultura'),
+        item('pisar-na-bola', 'pisar na bola', 'regarla', '', 'cultura'),
+        item('ta-ligado', 'Tá ligado?', '¿Me entiendes?', 'Muy informal, de jóvenes.', 'cultura'),
+        item('fazer-vaquinha', 'fazer uma vaquinha', 'hacer una coperacha', '', 'cultura'),
+      ],
+      [
+        tip(
+          'cultura',
+          'Expresiones que vas a escuchar',
+          'pagar mico = hacer el oso\ncaiu a ficha = me cayó el veinte\npisar na bola = regarla\nencher o saco = dar lata\nfazer vaquinha = juntar dinero entre todos',
+          [ex('Paguei o maior mico na reunião!', '¡Hice un osote en la junta!')],
+        ),
+        toEs('Só depois caiu a ficha.', ['Hasta después me cayó el veinte.', 'Después se cayó la ficha.', 'Después me caí.']),
+        toPt('La regué.', ['Pisei na bola.', 'Reguei a bola.', 'Paguei a bola.']),
+        fill('Vamos fazer uma ___ para o presente da chefe?', '¿Hacemos una coperacha para el regalo de la jefa?', ['vaquinha', 'vaca', 'coperacha']),
+        match(['pagar mico', 'hacer el oso'], ['pisar na bola', 'regarla'], ['encher o saco', 'dar lata'], ['vaquinha', 'coperacha']),
+        listen('Cantei no karaokê e paguei o maior mico!', '¡Canté en el karaoke e hice un osote!', ['ficha', 'bola']),
+        speak('Caiu a ficha!', '¡Me cayó el veinte!'),
+        type('¿Me entiendes?', 'Tá ligado?', ['Ta ligado?']),
+      ],
+    ),
+    lesson(
+      'b1-u21-m',
+      'Misión: el happy hour',
+      [],
+      [
+        dialogue(
+          'Barzinho después del trabajo',
+          'Tus compañeros te invitaron al happy hour. Ya llevas un año en Brasil y te toca seguirles el ritmo.',
+          npc('E aí, {name}, beleza? Que bom que você veio!', '¿Qué onda, {name}, todo bien? ¡Qué bueno que viniste!'),
+          me(['Beleza! Valeu pelo convite, cara.', '¡Todo bien! Gracias por invitarme, güey.'], ['Belezas! Atenciosamente.', '¡Bellezas! Atentamente.', 'Demasiado formal (y mal dicho).']),
+          npc('E aí, como foi a apresentação hoje?', '¿Y qué tal la presentación de hoy?'),
+          me(['Nossa, paguei o maior mico: o projetor não funcionou!', '¡No manches, hice un osote: no sirvió el proyector!'], ['Paguei o maior macaco.', 'Pagué el mayor mono.', 'La expresión es "pagar mico".']),
+          npc('Hahaha, relaxa, acontece. Ninguém pisou na bola.', 'Jajaja, relájate, pasa. Nadie la regó.'),
+          me(['É, né? No final deu tudo certo.', 'Sí, ¿verdad? Al final todo salió bien.'], ['É, né? No final deu ruim.', 'Sí, ¿verdad? Al final valió.', 'Te están animando: todo salió bien.']),
+          npc('Vamos fazer uma vaquinha pra pedir mais uma rodada?', '¿Hacemos una coperacha para pedir otra ronda?'),
+          me(['Bora! Tô dentro.', '¡Va! Me apunto.'], ['Não adianta, cara.', 'No sirve de nada, güey.', '¡Es una invitación!']),
+        ),
+        speak('Nossa, cara, hoje foi demais! Valeu, galera!', '¡No manches, güey, hoy estuvo increíble! ¡Gracias, banda!'),
+      ],
+      true,
+    ),
+  ],
+};

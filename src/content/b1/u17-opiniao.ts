@@ -1,0 +1,113 @@
+import { build, dialogue, ex, fill, item, lesson, listen, match, me, npc, speak, tip, toEs, toPt, type } from '../dsl.ts';
+import type { Unit } from '../types';
+
+export const u17: Unit = {
+  id: 'b1-u17',
+  level: 'B1',
+  emoji: '🗣️',
+  title: 'Dar tu opinión',
+  titlePt: 'Na minha opinião',
+  goal: 'Opinar, estar de acuerdo o no con tacto y argumentar con conectores.',
+  lessons: [
+    lesson(
+      'b1-u17-l1',
+      'Opinar',
+      [
+        item('acho-que', 'Acho que…', 'Creo que…', '"Achar" = creer/opinar (y también encontrar).', 'trampa'),
+        item('na-minha-opiniao', 'Na minha opinião…', 'En mi opinión…', '', 'facil'),
+        item('pra-mim', 'Pra mim…', 'Para mí…', '"Pra" = para, en el habla diaria.', 'cultura'),
+        item('o-que-voce-acha', 'O que você acha?', '¿Tú qué opinas?', '', 'cultura'),
+        item('tenho-certeza', 'Tenho certeza.', 'Estoy seguro/a.', 'Literal: "tengo certeza".', 'trampa'),
+        item('nao-sei-bem', 'Não sei bem.', 'No estoy seguro/a.', '', 'facil'),
+      ],
+      [
+        tip(
+          'trampa',
+          'Achar = creer',
+          '"Acho que vai chover" = creo que va a llover.\n"O que você acha?" = ¿qué opinas?\n"Achei a chave!" = ¡encontré la llave!\n\nY "estoy seguro" se dice "tenho certeza".',
+          [ex('Acho que sim.', 'Creo que sí.'), ex('Acho que não.', 'Creo que no.')],
+        ),
+        toEs('O que você acha da proposta?', ['¿Qué opinas de la propuesta?', '¿Dónde encontraste la propuesta?', '¿Qué hallaste en la propuesta?']),
+        toPt('Estoy seguro.', ['Tenho certeza.', 'Estou seguro.', 'Tenho seguro.'], '"Estou seguro" se entiende como "estoy asegurado".'),
+        fill('___ que a ideia é boa.', 'Creo que la idea es buena.', ['Acho', 'Creio de', 'Penso de']),
+        match(['acho que', 'creo que'], ['pra mim', 'para mí'], ['tenho certeza', 'estoy seguro'], ['não sei bem', 'no estoy seguro']),
+        listen('Na minha opinião, a gente precisa de mais tempo.', 'En mi opinión, necesitamos más tiempo.', ['acho', 'menos']),
+        speak('Acho que é uma ótima ideia. O que você acha?', 'Creo que es una gran idea. ¿Tú qué opinas?'),
+      ],
+    ),
+    lesson(
+      'b1-u17-l2',
+      'Estar de acuerdo (o no)',
+      [
+        item('concordo', 'Concordo.', 'Estoy de acuerdo.', '', 'facil'),
+        item('discordo', 'Discordo um pouco.', 'No estoy muy de acuerdo.', '', 'facil'),
+        item('faz-sentido', 'Faz sentido.', 'Tiene sentido.', '', 'cultura'),
+        item('depende', 'Depende.', 'Depende.', '', 'facil'),
+        item('com-certeza', 'Com certeza!', '¡Claro que sí!', '', 'cultura'),
+        item('nao-e-bem-assim', 'Não é bem assim.', 'No es tan así.', 'Para no estar de acuerdo con suavidad.', 'cultura'),
+      ],
+      [
+        tip(
+          'cultura',
+          'Decir que no… con tacto',
+          'Los brasileños evitan el "no" directo. Para no estar de acuerdo:\n\nEntendo, mas…\nFaz sentido, mas será que…?\nNão é bem assim…\nDiscordo um pouco.',
+          [ex('Entendo o seu ponto, mas acho que…', 'Entiendo tu punto, pero creo que…')],
+        ),
+        toEs('Com certeza!', ['¡Claro que sí!', '¡Con cuidado!', '¡Con seguridad no!']),
+        toPt('Entiendo, pero no estoy muy de acuerdo.', ['Entendo, mas discordo um pouco.', 'Entendo, mas não concordo de pouco.', 'Entendo, mais discordo um pouco.']),
+        fill('O seu argumento faz ___.', 'Tu argumento tiene sentido.', ['sentido', 'senso', 'sentimento']),
+        match(['concordo', 'estoy de acuerdo'], ['discordo', 'no estoy de acuerdo'], ['faz sentido', 'tiene sentido'], ['com certeza', 'claro que sí']),
+        listen('Faz sentido, mas não é bem assim.', 'Tiene sentido, pero no es tan así.', ['concordo', 'certeza']),
+        speak('Entendo o seu ponto, mas discordo um pouco.', 'Entiendo tu punto, pero no estoy muy de acuerdo.'),
+      ],
+    ),
+    lesson(
+      'b1-u17-l3',
+      'Conectores',
+      [
+        item('por-um-lado', 'Por um lado… por outro…', 'Por un lado… por otro…', '', 'facil'),
+        item('alem-disso', 'Além disso,', 'Además,', '', 'facil'),
+        item('mesmo-assim', 'Mesmo assim,', 'Aun así,', '', 'facil'),
+        item('ou-seja', 'ou seja', 'o sea', '', 'facil'),
+        item('por-isso', 'por isso', 'por eso', '', 'facil'),
+        item('embora', 'embora', 'aunque', 'Va con subjuntivo: "embora seja caro".', 'gramatica'),
+      ],
+      [
+        tip(
+          'gramatica',
+          'Embora + subjuntivo',
+          'Como "aunque" cuando reconoces algo:\n\nEmbora seja caro, vale a pena.\nEmbora eu goste, não tenho tempo.\n\nSi no quieres subjuntivo, usa "mas": "É caro, mas vale a pena."',
+          [ex('Além disso, o trabalho é remoto.', 'Además, el trabajo es remoto.'), ex('Está chovendo, por isso vou de Uber.', 'Está lloviendo, por eso voy en Uber.')],
+        ),
+        toEs('Mesmo assim, eu vou.', ['Aun así, voy a ir.', 'Así mismo, voy a ir.', 'Igual que tú, voy a ir.']),
+        fill('Estou {cansado|cansada}, ___ vou dormir cedo.', 'Estoy {cansado|cansada}, por eso me voy a dormir temprano.', ['por isso', 'embora', 'além disso']),
+        fill('___ seja difícil, vale a pena.', 'Aunque sea difícil, vale la pena.', ['Embora', 'Mesmo assim', 'Por isso']),
+        toPt('Además, es más barato.', ['Além disso, é mais barato.', 'Ademais disso, é mais barato.', 'Além disso, é mais caro.']),
+        listen('Por um lado é caro, por outro é muito bom.', 'Por un lado es caro, por otro es muy bueno.', ['barato', 'além']),
+        build('O sea, no hay tiempo.', 'Ou seja, não tem tempo.', ['sei', 'há']),
+        type('por eso', 'por isso'),
+        speak('Embora seja difícil, aprender português vale a pena.', 'Aunque sea difícil, aprender portugués vale la pena.'),
+      ],
+    ),
+    lesson(
+      'b1-u17-m',
+      'Misión: el debate del equipo',
+      [],
+      [
+        dialogue(
+          'Trabajo remoto o en oficina',
+          'La empresa piensa volver a la oficina tres días a la semana. Tu líder, Marcos, quiere tu opinión.',
+          npc('{name}, o que você acha de voltar ao escritório três dias por semana?', '{name}, ¿qué opinas de volver a la oficina tres días por semana?'),
+          me(['Por um lado acho bom para o time; por outro, perdemos tempo no trânsito.', 'Por un lado creo que es bueno para el equipo; por otro, perdemos tiempo en el tráfico.'], ['Achei o escritório ontem.', 'Encontré la oficina ayer.', 'Te preguntan tu opinión.']),
+          npc('Faz sentido. Mas a colaboração presencial é melhor, não?', 'Tiene sentido. Pero la colaboración presencial es mejor, ¿no?'),
+          me(['Entendo o seu ponto, mas não é bem assim. Remoto também funciona.', 'Entiendo tu punto, pero no es tan así. Remoto también funciona.'], ['Não! Você está errado e pronto.', '¡No! Estás mal y ya.', 'Demasiado directo para una oficina brasileña.']),
+          npc('E se fosse um dia só?', '¿Y si fuera solo un día?'),
+          me(['Com certeza! Além disso, a gente economiza.', '¡Claro que sí! Además, ahorramos.'], ['Com cuidado! Além disso.', '¡Con cuidado! Además.', '"Com certeza" es "claro que sí".']),
+          npc('Fechado. Vou alinhar com a diretoria.', 'Trato hecho. Lo voy a hablar con la dirección.'),
+        ),
+        speak('Por um lado, o escritório é bom para o time. Por outro, o remoto economiza tempo. Por isso, acho que um dia por semana faz sentido.', 'Por un lado, la oficina es buena para el equipo. Por otro, el remoto ahorra tiempo. Por eso, creo que un día por semana tiene sentido.'),
+      ],
+      true,
+    ),
+  ],
+};

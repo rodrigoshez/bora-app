@@ -1,0 +1,107 @@
+import { build, dialogue, ex, fill, item, lesson, listen, match, me, npc, speak, tip, toEs, toPt, type } from '../dsl.ts';
+import type { Unit } from '../types';
+
+export const u15: Unit = {
+  id: 'a2-u15',
+  level: 'A2',
+  emoji: '💼',
+  title: 'Juntas y correos',
+  titlePt: 'Reuniões e e-mails',
+  goal: 'Agendar una junta, escribir un correo de trabajo y participar en una llamada.',
+  lessons: [
+    lesson(
+      'a2-u15-l1',
+      'Agendar',
+      [
+        item('reuniao', 'reunião', 'junta / reunión', '', 'facil'),
+        item('marcar', 'marcar uma reunião', 'agendar una junta', '', 'cultura'),
+        item('agenda', 'Como está a sua agenda?', '¿Cómo tienes tu agenda?', '', 'facil'),
+        item('pode-ser-as', 'Pode ser às três?', '¿Puede ser a las tres?', '', 'facil'),
+        item('remarcar', 'remarcar', 'reagendar', '', 'cultura'),
+        item('semana-que-vem', 'semana que vem', 'la próxima semana', 'También: "mês que vem", "ano que vem".', 'cultura'),
+      ],
+      [
+        tip(
+          'cultura',
+          'Marcar y remarcar',
+          'marcar = agendar\nremarcar = reagendar\ndesmarcar = cancelar\n\n"Vamos marcar um café!" es la frase típica… que a veces nunca se cumple 😄.',
+          [ex('Podemos remarcar para semana que vem?', '¿Podemos reagendar para la próxima semana?')],
+        ),
+        toPt('¿Podemos agendar una junta?', ['Podemos marcar uma reunião?', 'Podemos agendar uma junta?', 'Podemos marcar uma reunião de?']),
+        toEs('Preciso remarcar a nossa reunião.', ['Necesito reagendar nuestra junta.', 'Necesito marcar nuestra junta en el mapa.', 'Necesito cancelar nuestra junta para siempre.']),
+        fill('Que tal na semana que ___?', '¿Qué tal la próxima semana?', ['vem', 'vai', 'próxima']),
+        match(['reunião', 'junta'], ['marcar', 'agendar'], ['remarcar', 'reagendar'], ['desmarcar', 'cancelar']),
+        listen('Como está a sua agenda na quinta? Pode ser às três?', '¿Cómo tienes tu agenda el jueves? ¿Puede ser a las tres?', ['sexta', 'quatro']),
+        speak('Podemos marcar uma reunião na semana que vem?', '¿Podemos agendar una junta la próxima semana?'),
+      ],
+    ),
+    lesson(
+      'a2-u15-l2',
+      'Correos',
+      [
+        item('prezado', 'Prezado(a)…', 'Estimado(a)…', 'Para empezar un correo formal. Más relajado: "Olá, Ana".', 'cultura'),
+        item('segue-anexo', 'Segue em anexo…', 'Adjunto…', 'La frase de correo más brasileña.', 'cultura'),
+        item('fico-no-aguardo', 'Fico no aguardo.', 'Quedo en espera.', '', 'cultura'),
+        item('qualquer-duvida', 'Qualquer dúvida, estou à disposição.', 'Cualquier duda, estoy a sus órdenes.', '', 'cultura'),
+        item('atenciosamente', 'Atenciosamente,', 'Atentamente,', 'Más común entre colegas: "Abraços," o "Abs,".', 'facil'),
+        item('prazo', 'prazo', 'plazo / fecha límite', '', 'facil'),
+      ],
+      [
+        tip(
+          'cultura',
+          'Un correo brasileño típico',
+          'Olá, Ana, tudo bem?\n\nSegue em anexo o relatório.\nQualquer dúvida, estou à disposição.\n\nAbraços,\nRodrigo\n\nSaludar con "tudo bem?" incluso por correo es normal.',
+        ),
+        toEs('Segue em anexo a apresentação.', ['Adjunto la presentación.', 'Sigue la presentación anexa.', 'Seguiré con la presentación.']),
+        toPt('Quedo en espera de tu respuesta.', ['Fico no aguardo da sua resposta.', 'Fico em espera da sua resposta.', 'Fico aguardo de sua resposta.']),
+        fill('Qualquer dúvida, estou à ___.', 'Cualquier duda, estoy a sus órdenes.', ['disposição', 'disposta', 'ordem']),
+        match(['prazo', 'fecha límite'], ['anexo', 'adjunto'], ['Atenciosamente', 'Atentamente'], ['dúvida', 'duda']),
+        build('Adjunto el informe.', 'Segue em anexo o relatório.', ['sigo', 'informe']),
+        type('Quedo en espera.', 'Fico no aguardo.'),
+      ],
+    ),
+    lesson(
+      'a2-u15-l3',
+      'En la llamada',
+      [
+        item('me-ouvindo', 'Vocês estão me ouvindo?', '¿Me escuchan?', '', 'facil'),
+        item('mutado', 'Você está no mudo.', 'Estás en mute.', 'También se oye "você está mutado".', 'cultura'),
+        item('travou', 'Travou.', 'Se congeló.', 'Cuando se traba la conexión.', 'cultura'),
+        item('compartilhar', 'compartilhar a tela', 'compartir pantalla', '', 'facil'),
+        item('alinhar', 'alinhar', 'ponernos de acuerdo', '"Vamos alinhar" = vamos a ponernos de acuerdo. Muy de oficina.', 'cultura'),
+        item('proximos-passos', 'próximos passos', 'siguientes pasos', '', 'facil'),
+      ],
+      [
+        tip('cultura', 'Alinhar', 'En las oficinas brasileñas todo se "alinha": "precisamos alinhar", "vou alinhar com o time", "ficou alinhado?" (¿quedó claro?).'),
+        toEs('Desculpa, você travou. Pode repetir?', ['Perdón, te congelaste. ¿Puedes repetir?', 'Perdón, te trabaste al hablar. ¿Repites?', 'Perdón, te fuiste. ¿Regresas?']),
+        toPt('¿Puedes compartir tu pantalla?', ['Pode compartilhar a sua tela?', 'Pode compartir a sua pantalha?', 'Pode compartilhar a sua pantalla?']),
+        fill('Acho que você está no ___.', 'Creo que estás en mute.', ['mudo', 'mute de', 'mudança']),
+        match(['travou', 'se congeló'], ['tela', 'pantalla'], ['alinhar', 'ponerse de acuerdo'], ['próximos passos', 'siguientes pasos']),
+        listen('Vamos alinhar os próximos passos?', '¿Nos ponemos de acuerdo en los siguientes pasos?', ['tela', 'mudo']),
+        speak('Vocês estão me ouvindo? Vou compartilhar a minha tela.', '¿Me escuchan? Voy a compartir mi pantalla.'),
+      ],
+    ),
+    lesson(
+      'a2-u15-m',
+      'Misión: tu primera junta',
+      [],
+      [
+        dialogue(
+          'Videollamada con São Paulo',
+          'Es tu primera junta con el equipo de Brasil. Te toca presentar un avance.',
+          npc('Oi, pessoal! {name}, você está me ouvindo?', '¡Hola, equipo! {name}, ¿me escuchas?'),
+          me(['Estou sim! E vocês, estão me ouvindo?', '¡Sí! ¿Y ustedes me escuchan?'], ['Estou sim! Atenciosamente.', '¡Sí! Atentamente.', '"Atenciosamente" es para cerrar correos.']),
+          npc('Perfeito. Pode compartilhar a tela?', 'Perfecto. ¿Puedes compartir pantalla?'),
+          me(['Claro, um segundo… Vocês estão vendo?', 'Claro, un segundo… ¿Ya lo ven?'], ['Claro, travou.', 'Claro, se congeló.', 'Todavía no ha pasado nada.']),
+          npc('Sim! Ah, desculpa, você travou um pouco.', '¡Sí! Ay, perdón, te congelaste un poco.'),
+          me(['Sem problema, vou repetir.', 'No hay problema, lo repito.'], ['Sem problema, estou no mudo.', 'No hay problema, estoy en mute.', 'Si estuvieras en mute no te oirían.']),
+          npc('Ótimo trabalho! Qual é o prazo para a próxima entrega?', '¡Excelente trabajo! ¿Cuál es la fecha para la próxima entrega?'),
+          me(['Sexta que vem. Depois mando um e-mail com os próximos passos.', 'El próximo viernes. Luego mando un correo con los siguientes pasos.'], ['Sexta passada.', 'El viernes pasado.', 'Un plazo debe estar en el futuro.']),
+          npc('Fechado! Fico no aguardo.', '¡Trato hecho! Quedo en espera.'),
+        ),
+        speak('Segue em anexo o relatório. Qualquer dúvida, estou à disposição.', 'Adjunto el informe. Cualquier duda, estoy a sus órdenes.'),
+      ],
+      true,
+    ),
+  ],
+};

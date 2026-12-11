@@ -1,0 +1,111 @@
+import { build, dialogue, ex, fill, item, lesson, listen, match, me, npc, speak, tip, toEs, toPt, type } from '../dsl.ts';
+import type { Unit } from '../types';
+
+export const u20: Unit = {
+  id: 'b1-u20',
+  level: 'B1',
+  emoji: '🧯',
+  title: 'Imprevistos',
+  titlePt: 'Resolvendo problemas',
+  goal: 'Disculparte, quejarte con educación y resolver problemas del día a día.',
+  lessons: [
+    lesson(
+      'b1-u20-l1',
+      'Disculparse',
+      [
+        item('desculpa-atraso', 'Desculpa o atraso.', 'Perdón por la tardanza.', '', 'facil'),
+        item('foi-mal', 'Foi mal!', '¡Perdón! / ¡Mi culpa!', 'Muy informal, entre amigos.', 'cultura'),
+        item('sinto-muito', 'Sinto muito.', 'Lo siento mucho.', 'Para cosas serias o tristes.', 'cultura'),
+        item('nao-tem-problema', 'Não tem problema.', 'No hay problema.', '', 'facil'),
+        item('tranquilo', 'Tranquilo!', '¡No pasa nada!', '', 'cultura'),
+        item('esqueci', 'Esqueci completamente.', 'Se me olvidó por completo.', '"Esquecer" = olvidar; en portugués TÚ olvidas, no "se te olvida".', 'gramatica'),
+      ],
+      [
+        tip(
+          'cultura',
+          'Tres niveles de perdón',
+          'Foi mal! → entre amigos, algo pequeño\nDesculpa! → lo de todos los días\nSinto muito. → algo serio (también para dar el pésame)\n\nRespuestas: "Tranquilo!", "Imagina!", "Não tem problema."',
+          [ex('Foi mal, esqueci de te ligar!', '¡Perdón, se me olvidó llamarte!')],
+        ),
+        toEs('Imagina, não tem problema!', ['¡Cómo crees, no hay problema!', '¡Imagínate el problema!', '¡Imagina que no hay problema!']),
+        toPt('Se me olvidó la junta.', ['Esqueci da reunião.', 'Se me esqueceu a reunião de.', 'Me olvidei a reunião.']),
+        fill('Desculpa o ___, o trânsito estava horrível.', 'Perdón por la tardanza, el tráfico estaba horrible.', ['atraso', 'atrasado', 'retraso']),
+        match(['foi mal', 'mi culpa'], ['sinto muito', 'lo siento mucho'], ['esquecer', 'olvidar'], ['atraso', 'tardanza']),
+        listen('Sinto muito, esqueci completamente do seu aniversário.', 'Lo siento mucho, se me olvidó por completo tu cumpleaños.', ['foi', 'lembrei']),
+        speak('Foi mal, esqueci completamente!', '¡Perdón, se me olvidó por completo!'),
+      ],
+    ),
+    lesson(
+      'b1-u20-l2',
+      'Quejarse con educación',
+      [
+        item('gostaria-reclamar', 'Gostaria de fazer uma reclamação.', 'Quisiera poner una queja.', '"Reclamar" = quejarse.', 'trampa'),
+        item('veio-errado', 'O pedido veio errado.', 'El pedido llegó mal.', '', 'facil'),
+        item('reembolso', 'Quero o reembolso.', 'Quiero el reembolso.', '', 'facil'),
+        item('ainda-nao-chegou', 'Ainda não chegou.', 'Todavía no llega.', '', 'facil'),
+        item('cancelar', 'Quero cancelar.', 'Quiero cancelar.', '', 'facil'),
+        item('protocolo', 'número de protocolo', 'número de folio', 'Siempre pídelo cuando llames a atención al cliente.', 'cultura'),
+      ],
+      [
+        tip(
+          'cultura',
+          'Atención al cliente',
+          'Fórmula educada:\n1) "Olá, tudo bem? Gostaria de fazer uma reclamação."\n2) El problema: "O meu pedido veio errado."\n3) Lo que quieres: "Gostaria de trocar / o reembolso."\n4) "Pode me passar o número de protocolo?"',
+        ),
+        toEs('O meu pedido ainda não chegou.', ['Mi pedido todavía no llega.', 'Mi pedido ya llegó.', 'Mi pedido llegó mal.']),
+        toPt('Quisiera poner una queja.', ['Gostaria de fazer uma reclamação.', 'Gostaria de pôr uma queixa de.', 'Gostaria de fazer uma queja.']),
+        fill('Pode me passar o número de ___?', '¿Me puede dar el número de folio?', ['protocolo', 'folio', 'pedido de']),
+        match(['reclamação', 'queja'], ['reembolso', 'reembolso'], ['pedido', 'orden'], ['trocar', 'cambiar']),
+        listen('O produto veio quebrado. Quero trocar ou o reembolso.', 'El producto llegó roto. Quiero cambiarlo o el reembolso.', ['cancelar', 'errado']),
+        build('Todavía no llega.', 'Ainda não chegou.', ['já', 'chega']),
+        speak('Olá! O meu pedido veio errado. Gostaria de trocar.', '¡Hola! Mi pedido llegó mal. Quisiera cambiarlo.'),
+      ],
+    ),
+    lesson(
+      'b1-u20-l3',
+      'Dar un jeito',
+      [
+        item('dar-um-jeito', 'A gente dá um jeito.', 'Ya le encontramos la forma.', 'El "jeitinho brasileiro": siempre hay una solución.', 'cultura'),
+        item('resolver', 'Vou resolver isso.', 'Lo voy a resolver.', '', 'facil'),
+        item('pode-deixar', 'Pode deixar!', '¡Yo me encargo! / ¡Déjamelo!', '', 'cultura'),
+        item('fica-tranquilo', 'Fica {tranquilo|tranquila}.', 'No te preocupes.', '', 'cultura'),
+        item('nao-adianta', 'Não adianta.', 'No sirve de nada.', '', 'cultura'),
+        item('plano-b', 'Qual é o plano B?', '¿Cuál es el plan B?', '', 'facil'),
+      ],
+      [
+        tip(
+          'cultura',
+          'O jeitinho',
+          '"Dar um jeito" = encontrar la forma de resolver algo, aunque sea creativa. Lo vas a oír en todos lados:\n\nCalma, a gente dá um jeito.\nPode deixar, eu resolvo.\nNão adianta reclamar, vamos pro plano B.',
+        ),
+        toEs('Pode deixar, eu resolvo!', ['¡Déjamelo, yo lo resuelvo!', '¡Puedes dejarlo, ya no se resuelve!', '¡Deja de resolverlo!']),
+        toPt('No te preocupes, ya le encontramos la forma.', ['Fica {tranquilo|tranquila}, a gente dá um jeito.', 'Não se preocupe, a gente acha jeito de.', 'Fica {tranquilo|tranquila}, a gente dá uma forma.']),
+        fill('Não ___ reclamar agora.', 'No sirve de nada quejarse ahora.', ['adianta', 'avança', 'adiante']),
+        listen('O voo foi cancelado. Qual é o plano B?', 'Cancelaron el vuelo. ¿Cuál es el plan B?', ['atrasado', 'jeito']),
+        build('Lo voy a resolver.', 'Vou resolver isso.', ['resolvo', 'isto']),
+        speak('Calma, a gente dá um jeito!', '¡Calma, ya le encontramos la forma!'),
+        type('¡Déjamelo!', 'Pode deixar!'),
+      ],
+    ),
+    lesson(
+      'b1-u20-m',
+      'Misión: la reservación perdida',
+      [],
+      [
+        dialogue(
+          'Un restaurante lleno',
+          'Llegas tarde a una cena de trabajo y el restaurante no encuentra tu reservación.',
+          me(['Boa noite! Desculpa o atraso. Tenho uma reserva para quatro pessoas.', '¡Buenas noches! Perdón por la tardanza. Tengo una reservación para cuatro.'], ['Boa noite! Foi mal, mano!', '¡Buenas noches! ¡Mi culpa, carnal!', 'Muy informal para un restaurante.']),
+          npc('Hmm… não estou encontrando a sua reserva.', 'Mmm… no encuentro su reservación.'),
+          me(['Que estranho. Fiz pelo aplicativo ontem.', 'Qué raro. La hice por la app ayer.'], ['Sinto muito pela sua perda.', 'Lamento su pérdida.', 'Eso es para un pésame.']),
+          npc('Sinto muito, o sistema teve um problema. Estamos lotados.', 'Lo siento mucho, el sistema tuvo un problema. Estamos llenos.'),
+          me(['Entendo. Não tem como dar um jeito?', 'Entiendo. ¿No hay forma de resolverlo?'], ['Entendo. Quero o reembolso do jantar.', 'Entiendo. Quiero el reembolso de la cena.', 'Todavía no has pagado nada.']),
+          npc('Pode deixar! Em dez minutos libero uma mesa na varanda.', '¡Déjemelo! En diez minutos le libero una mesa en la terraza.'),
+          me(['Perfeito, muito obrigad{o|a}!', '¡Perfecto, muchas gracias!'], ['Não adianta.', 'No sirve de nada.', '¡Te acaban de resolver!']),
+        ),
+        speak('Desculpa o atraso! Tivemos um problema com a reserva, mas o restaurante deu um jeito.', '¡Perdón por la tardanza! Tuvimos un problema con la reservación, pero el restaurante encontró la forma.'),
+      ],
+      true,
+    ),
+  ],
+};

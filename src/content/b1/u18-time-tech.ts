@@ -1,0 +1,113 @@
+import { build, dialogue, ex, fill, item, lesson, listen, match, me, npc, speak, tip, toEs, toPt, type } from '../dsl.ts';
+import type { Unit } from '../types';
+
+export const u18: Unit = {
+  id: 'b1-u18',
+  level: 'B1',
+  emoji: '🧑‍💻',
+  title: 'En un equipo tech',
+  titlePt: 'No time de tecnologia',
+  goal: 'Hablar de tareas, bugs, plazos y despliegues como en cualquier daily.',
+  lessons: [
+    lesson(
+      'b1-u18-l1',
+      'La daily',
+      [
+        item('ontem-eu', 'Ontem eu terminei…', 'Ayer terminé…', '', 'facil'),
+        item('hoje-vou', 'Hoje vou focar em…', 'Hoy me voy a enfocar en…', '', 'facil'),
+        item('impedimento', 'Não tenho impedimentos.', 'No tengo bloqueos.', 'En Scrum en portugués: "impedimento".', 'cultura'),
+        item('tarefa', 'tarefa', 'tarea / ticket', '', 'facil'),
+        item('time', 'o time', 'el equipo', 'En tech casi siempre "time" (del inglés) en lugar de "equipe".', 'cultura'),
+        item('dar-uma-olhada', 'Vou dar uma olhada.', 'Lo voy a revisar.', 'Literal: "voy a dar una mirada". Se usa todo el tiempo.', 'cultura'),
+      ],
+      [
+        tip(
+          'cultura',
+          'Tu daily en portugués',
+          'Ontem eu terminei a tela de login.\nHoje vou focar nos testes.\nNão tenho impedimentos.\n\nAsí de corto. Y si alguien pide ayuda: "Vou dar uma olhada!"',
+        ),
+        toEs('Vou dar uma olhada e te aviso.', ['Lo reviso y te aviso.', 'Voy a dar una vuelta y te aviso.', 'Le voy a dar una ola y te aviso.']),
+        toPt('Hoy me voy a enfocar en los tests.', ['Hoje vou focar nos testes.', 'Hoje vou enfocar em os testes.', 'Hoje vou focar de testes.']),
+        fill('Não tenho ___.', 'No tengo bloqueos.', ['impedimentos', 'bloqueados', 'impedidos']),
+        match(['tarefa', 'ticket'], ['time', 'equipo'], ['impedimento', 'bloqueo'], ['tela', 'pantalla']),
+        listen('Ontem eu terminei a tarefa de pagamento.', 'Ayer terminé la tarea de pagos.', ['hoje', 'tela']),
+        speak('Ontem eu terminei a tela de login. Hoje vou focar nos testes. Não tenho impedimentos.', 'Ayer terminé la pantalla de login. Hoy me voy a enfocar en los tests. No tengo bloqueos.'),
+      ],
+    ),
+    lesson(
+      'b1-u18-l2',
+      'Bugs y despliegues',
+      [
+        item('deu-erro', 'Deu erro.', 'Salió un error.', '"Dar" se usa para resultados: "deu certo" (funcionó), "deu erro".', 'cultura'),
+        item('deu-certo', 'Deu certo!', '¡Funcionó!', '', 'cultura'),
+        item('subir', 'subir para produção', 'subir a producción', '', 'facil'),
+        item('quebrou', 'Quebrou o build.', 'Se rompió el build.', '', 'facil'),
+        item('consertar', 'consertar', 'arreglar', '"Consertar" = arreglar; "concertar" = acordar algo.', 'trampa'),
+        item('subir-correcao', 'Já subi a correção.', 'Ya subí el fix.', '', 'facil'),
+      ],
+      [
+        tip(
+          'cultura',
+          'Dar: el verbo comodín',
+          'deu certo = funcionó / salió bien\ndeu errado = salió mal\ndeu erro = marcó error\ndá pra… = se puede…\n\n"Deu ruim!" (informal) = ¡valió!',
+          [ex('Testei e deu certo!', '¡Lo probé y funcionó!'), ex('Dá pra subir hoje?', '¿Se puede subir hoy?')],
+        ),
+        toEs('Deu ruim na produção!', ['¡Valió en producción!', '¡Dio una ruina en producción!', '¡Salió bien en producción!']),
+        toPt('¡Funcionó!', ['Deu certo!', 'Funcionou de!', 'Deu errado!']),
+        fill('Preciso ___ esse bug hoje.', 'Necesito arreglar ese bug hoy.', ['consertar', 'concertar', 'arreglar']),
+        match(['deu certo', 'funcionó'], ['deu errado', 'salió mal'], ['consertar', 'arreglar'], ['quebrou', 'se rompió']),
+        listen('Já subi a correção para produção.', 'Ya subí el fix a producción.', ['quebrou', 'teste']),
+        build('¿Se puede subir hoy?', 'Dá pra subir hoje?', ['pode', 'amanhã']),
+        speak('Testei de novo e deu certo!', '¡Lo volví a probar y funcionó!'),
+      ],
+    ),
+    lesson(
+      'b1-u18-l3',
+      'Plazos y prioridades',
+      [
+        item('prazo-apertado', 'O prazo está apertado.', 'El plazo está muy justo.', '', 'cultura'),
+        item('prioridade', 'Qual é a prioridade?', '¿Cuál es la prioridad?', '', 'facil'),
+        item('entregar', 'entregar', 'entregar', '"Entrega" = entregable / release.', 'facil'),
+        item('a-tempo', 'Não vai dar tempo.', 'No nos va a dar tiempo.', '', 'cultura'),
+        item('estimar', 'Quanto tempo você estima?', '¿Cuánto tiempo estimas?', '', 'facil'),
+        item('atrasar', 'Pode atrasar um pouco.', 'Puede retrasarse un poco.', '', 'facil'),
+      ],
+      [
+        tip(
+          'cultura',
+          'Avisar a tiempo',
+          'Decir que algo se va a retrasar, con tacto:\n\nAcho que não vai dar tempo de entregar na sexta.\nPodemos priorizar o mais importante?\nConsigo entregar até terça.',
+        ),
+        toEs('Consigo entregar até terça.', ['Puedo entregar a más tardar el martes.', 'Consigo entregar hasta el miércoles.', 'Ya entregué el martes.']),
+        toPt('No nos va a dar tiempo.', ['Não vai dar tempo.', 'Não vai dar de tempo.', 'Não vamos ter dar tempo.']),
+        fill('O prazo está muito ___.', 'El plazo está muy justo.', ['apertado', 'justo', 'aperto']),
+        listen('Qual é a prioridade: o bug ou a nova tela?', '¿Cuál es la prioridad: el bug o la nueva pantalla?', ['prazo', 'entrega']),
+        build('¿Cuánto tiempo estimas?', 'Quanto tempo você estima?', ['quantos', 'é']),
+        speak('Acho que não vai dar tempo. Podemos priorizar o mais importante?', 'Creo que no va a dar tiempo. ¿Podemos priorizar lo más importante?'),
+        type('arreglar', 'consertar'),
+      ],
+    ),
+    lesson(
+      'b1-u18-m',
+      'Misión: viernes en producción',
+      [],
+      [
+        dialogue(
+          'Slack, viernes 5 pm',
+          'Algo se rompió en producción y tu líder técnico, Thiago, te llama.',
+          npc('{name}, deu erro no pagamento em produção. Você pode dar uma olhada?', '{name}, salió un error en pagos en producción. ¿Lo puedes revisar?'),
+          me(['Posso! Vou dar uma olhada agora.', '¡Sí! Lo reviso ahora.'], ['Posso! Vou dar uma volta agora.', '¡Sí! Voy a dar una vuelta ahora.', '"Dar uma volta" es salir a pasear.']),
+          npc('Descobriu alguma coisa?', '¿Encontraste algo?'),
+          me(['Sim, foi a última entrega. Já estou consertando.', 'Sí, fue el último release. Ya lo estoy arreglando.'], ['Sim, já estou concertando.', 'Sí, ya lo estoy acordando.', 'Arreglar es "consertar", con S.']),
+          npc('Quanto tempo você estima?', '¿Cuánto tiempo estimas?'),
+          me(['Uns vinte minutos. Depois subo a correção.', 'Unos veinte minutos. Luego subo el fix.'], ['Uns vinte anos.', 'Unos veinte años.', '¡Eso es mucho!']),
+          npc('Beleza. Me avisa!', 'Va. ¡Me avisas!'),
+          me(['Pronto! Subi a correção e testei: deu certo.', '¡Listo! Subí el fix y lo probé: funcionó.'], ['Pronto! Deu ruim de novo, mas tudo bem.', '¡Listo! Volvió a valer, pero todo bien.', 'Si sigue fallando, no está listo.']),
+          npc('Valeu! Bom fim de semana!', '¡Gracias! ¡Buen fin de semana!'),
+        ),
+        speak('Deu erro em produção, mas já subi a correção e deu certo.', 'Salió un error en producción, pero ya subí el fix y funcionó.'),
+      ],
+      true,
+    ),
+  ],
+};

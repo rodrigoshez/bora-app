@@ -7,17 +7,33 @@ import { u06 } from './a1/u06-familia.ts';
 import { u07 } from './a1/u07-gostos.ts';
 import { u08 } from './a1/u08-cidade.ts';
 import { u09 } from './a1/u09-fim-de-semana.ts';
+import { u10 } from './a2/u10-compras.ts';
+import { u11 } from './a2/u11-saude.ts';
+import { u12 } from './a2/u12-viagem.ts';
+import { u13 } from './a2/u13-casa.ts';
+import { u14 } from './a2/u14-infancia.ts';
+import { u15 } from './a2/u15-reunioes.ts';
+import { u16 } from './b1/u16-entrevista.ts';
+import { u17 } from './b1/u17-opiniao.ts';
+import { u18 } from './b1/u18-time-tech.ts';
+import { u19 } from './b1/u19-planos.ts';
+import { u20 } from './b1/u20-imprevistos.ts';
+import { u21 } from './b1/u21-papo.ts';
 import { pronunciation } from './pronunciation.ts';
 import type { Item, Lesson, Unit } from './types';
 
-export const units: Unit[] = [u01, u02, u03, u04, u05, u06, u07, u08, u09];
+export const units: Unit[] = [
+  // A1
+  u01, u02, u03, u04, u05, u06, u07, u08, u09,
+  // A2
+  u10, u11, u12, u13, u14, u15,
+  // B1
+  u16, u17, u18, u19, u20, u21,
+];
 
 /** Próximas unidades, para que veas hacia dónde vas. */
-export const upcoming = [
-  { emoji: '🛍️', title: 'A2 · De compras', titlePt: 'Fazendo compras' },
-  { emoji: '🩺', title: 'A2 · Salud y cuerpo', titlePt: 'Saúde' },
-  { emoji: '✈️', title: 'A2 · Viajar por Brasil', titlePt: 'Viajando pelo Brasil' },
-  { emoji: '💼', title: 'A2 · Juntas y correos', titlePt: 'Reuniões e e-mails' },
+export const upcoming: { emoji: string; title: string; titlePt: string }[] = [
+  { emoji: '🚀', title: 'B2 · Muy pronto', titlePt: 'Em breve' },
 ];
 
 export const lessons: Lesson[] = units.flatMap((u) => u.lessons);
@@ -49,3 +65,4 @@ export function isUnlocked(lessonId: string, completed: Record<string, unknown>)
 export function nextLesson(completed: Record<string, unknown>) {
   return lessons.find((l) => !completed[l.id]);
 }
+
