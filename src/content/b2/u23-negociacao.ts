@@ -1,0 +1,108 @@
+import { build, dialogue, ex, fill, item, lesson, listen, match, me, npc, speak, tip, toEs, toPt, type } from '../dsl.ts';
+import type { Unit } from '../types';
+
+export const u23: Unit = {
+  id: 'b2-u23',
+  level: 'B2',
+  emoji: '📊',
+  title: 'Presentar y negociar',
+  titlePt: 'Apresentações e negociação',
+  goal: 'Dar una presentación clara, responder preguntas y negociar un acuerdo.',
+  lessons: [
+    lesson(
+      'b2-u23-l1',
+      'Presentar',
+      [
+        item('gostaria-comecar', 'Gostaria de começar…', 'Quisiera empezar…', '', 'facil'),
+        item('como-podem-ver', 'Como vocês podem ver…', 'Como pueden ver…', '', 'facil'),
+        item('em-primeiro-lugar', 'Em primeiro lugar…', 'En primer lugar…', '', 'facil'),
+        item('resumindo', 'Resumindo…', 'En resumen…', '', 'facil'),
+        item('dados', 'os dados mostram', 'los datos muestran', '', 'facil'),
+        item('slide', 'no próximo slide', 'en la siguiente diapositiva', 'En Brasil se dice "slide" (ESS-lai-dyi).', 'cultura'),
+      ],
+      [
+        tip(
+          'cultura',
+          'La estructura de una presentación',
+          'Abrir: "Bom dia a todos. Gostaria de começar apresentando…"\nGuiar: "Em primeiro lugar… Em seguida… Por último…"\nMostrar: "Como vocês podem ver neste gráfico…"\nCerrar: "Resumindo… Alguma pergunta?"',
+        ),
+        toEs('Como vocês podem ver neste gráfico, as vendas cresceram.', ['Como pueden ver en esta gráfica, las ventas crecieron.', 'Como pueden ver en este gráfico, las ventas bajaron.', 'Si pueden ver la gráfica, crecerán las ventas.']),
+        fill('Em primeiro ___, quero agradecer a todos.', 'En primer lugar, quiero agradecerles a todos.', ['lugar', 'lado', 'local']),
+        toPt('En resumen, los datos muestran una mejora.', ['Resumindo, os dados mostram uma melhora.', 'Em resumo de, os datos mostram uma melhora.', 'Resumindo, os dados mostra uma melhoria de.']),
+        match(['resumindo', 'en resumen'], ['dados', 'datos'], ['em seguida', 'a continuación'], ['por último', 'por último']),
+        listen('No próximo slide vou mostrar os resultados do trimestre.', 'En la siguiente diapositiva voy a mostrar los resultados del trimestre.', ['ano', 'gráfico']),
+        speak('Bom dia a todos. Gostaria de começar apresentando os resultados.', 'Buenos días a todos. Quisiera empezar presentando los resultados.'),
+      ],
+    ),
+    lesson(
+      'b2-u23-l2',
+      'Responder preguntas',
+      [
+        item('boa-pergunta', 'Boa pergunta!', '¡Buena pregunta!', '', 'facil'),
+        item('se-entendi-bem', 'Se entendi bem…', 'Si entendí bien…', '', 'facil'),
+        item('volto-a-falar', 'Posso te responder depois?', '¿Te puedo responder después?', '', 'cultura'),
+        item('nao-tenho-certeza-agora', 'Não tenho esse dado agora.', 'No tengo ese dato ahorita.', '', 'facil'),
+        item('ponto-importante', 'É um ponto importante.', 'Es un punto importante.', '', 'facil'),
+        item('esclarecer', 'esclarecer', 'aclarar', '', 'trampa'),
+      ],
+      [
+        tip('trampa', 'Esclarecer = aclarar', 'En portugués "esclarecer" significa aclarar, no "esclavizar" ni nada raro: "Posso esclarecer uma dúvida?" = ¿Puedo aclarar una duda?'),
+        toEs('Se entendi bem, você quer saber o custo total?', ['Si entendí bien, ¿quieres saber el costo total?', 'Si te entiendo, ¿quieres el costo de todo?', 'Entendí que no quieres saber el costo total.']),
+        toPt('¿Te puedo responder después?', ['Posso te responder depois?', 'Posso responder-te despois?', 'Posso te responder antes?']),
+        fill('Deixa eu ___ esse ponto.', 'Déjame aclarar ese punto.', ['esclarecer', 'aclarar', 'esclarecido']),
+        match(['esclarecer', 'aclarar'], ['boa pergunta', 'buena pregunta'], ['dado', 'dato'], ['depois', 'después']),
+        listen('Boa pergunta! Não tenho esse dado agora, mas te mando por e-mail.', '¡Buena pregunta! No tengo ese dato ahorita, pero te lo mando por correo.', ['depois', 'ponto']),
+        speak('É um ponto importante. Posso te responder depois da reunião?', 'Es un punto importante. ¿Te puedo responder después de la junta?'),
+      ],
+    ),
+    lesson(
+      'b2-u23-l3',
+      'Negociar',
+      [
+        item('proposta', 'proposta', 'propuesta', '', 'facil'),
+        item('contraproposta', 'contraproposta', 'contrapropuesta', '', 'facil'),
+        item('chegar-acordo', 'chegar a um acordo', 'llegar a un acuerdo', '', 'facil'),
+        item('abrir-mao', 'abrir mão de…', 'renunciar a… / ceder en…', 'Literal: "abrir la mano".', 'cultura'),
+        item('meio-termo', 'meio-termo', 'punto medio', '', 'cultura'),
+        item('fechado', 'Fechado!', '¡Trato hecho!', '', 'cultura'),
+      ],
+      [
+        tip(
+          'cultura',
+          'Negociar a la brasileña',
+          'Primero se construye la relación, luego se habla de dinero. Frases clave:\n\nPodemos chegar a um meio-termo?\nSe vocês abrirem mão do prazo, a gente reduz o preço.\nFechado!',
+          [ex('Não podemos abrir mão da qualidade.', 'No podemos ceder en la calidad.')],
+        ),
+        toEs('Podemos chegar a um meio-termo?', ['¿Podemos llegar a un punto medio?', '¿Podemos llegar a medio término?', '¿Podemos terminar a la mitad?']),
+        fill('Não podemos abrir ___ do prazo.', 'No podemos ceder en el plazo.', ['mão', 'mano', 'porta']),
+        toPt('¡Trato hecho!', ['Fechado!', 'Trato feito de!', 'Cerrado está!']),
+        match(['proposta', 'propuesta'], ['meio-termo', 'punto medio'], ['abrir mão', 'ceder'], ['fechado', 'trato hecho']),
+        listen('Vamos analisar a contraproposta e responder amanhã.', 'Vamos a analizar la contrapropuesta y responder mañana.', ['proposta', 'hoje']),
+        build('Llegamos a un acuerdo.', 'A gente chegou a um acordo.', ['acordamos', 'uma']),
+        speak('Se vocês abrirem mão do prazo, a gente reduz o preço.', 'Si ustedes ceden en el plazo, nosotros bajamos el precio.'),
+        type('punto medio', 'meio-termo', ['meio termo']),
+      ],
+    ),
+    lesson(
+      'b2-u23-m',
+      'Misión: cerrar el trato',
+      [],
+      [
+        dialogue(
+          'Negociación con un cliente',
+          'Presentaste una propuesta a una empresa de Curitiba. Su directora, Renata, tiene objeciones.',
+          npc('Gostei da apresentação, mas o preço está acima do nosso orçamento.', 'Me gustó la presentación, pero el precio está arriba de nuestro presupuesto.'),
+          me(['Entendo. Se entendi bem, o problema é só o preço?', 'Entiendo. Si entendí bien, ¿el problema es solo el precio?'], ['Entendo. Então tchau.', 'Entiendo. Entonces adiós.', 'Negocia antes de rendirte.']),
+          npc('O preço e o prazo. Precisamos em dois meses.', 'El precio y el plazo. Lo necesitamos en dos meses.'),
+          me(['Podemos chegar a um meio-termo: três meses com dez por cento de desconto.', 'Podemos llegar a un punto medio: tres meses con diez por ciento de descuento.'], ['Podemos chegar a um meio-termo: um ano e o preço dobra.', 'Punto medio: un año y el precio se duplica.', 'Eso no es un punto medio.']),
+          npc('Hmm… e se a gente abrir mão de algumas funcionalidades?', 'Mmm… ¿y si renunciamos a algunas funcionalidades?'),
+          me(['Boa pergunta! Aí conseguimos entregar em dois meses.', '¡Buena pregunta! Así podemos entregar en dos meses.'], ['Boa pergunta! Não tenho mão.', '¡Buena pregunta! No tengo mano.', '"Abrir mão" es renunciar.']),
+          npc('Então fechado! Mande a proposta revisada.', '¡Entonces trato hecho! Mande la propuesta revisada.'),
+          me(['Fechado! Mando hoje à tarde.', '¡Trato hecho! La mando hoy en la tarde.'], ['Cerrado! Mando ontem.', '¡Cerrado! La mando ayer.', '"Ontem" es ayer.']),
+        ),
+        speak('Podemos chegar a um meio-termo: se vocês abrirem mão de algumas funcionalidades, entregamos em dois meses.', 'Podemos llegar a un punto medio: si ceden en algunas funcionalidades, entregamos en dos meses.'),
+      ],
+      true,
+    ),
+  ],
+};

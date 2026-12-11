@@ -1,0 +1,112 @@
+import { build, dialogue, ex, fill, item, lesson, listen, match, me, npc, speak, tip, toEs, toPt, type } from '../dsl.ts';
+import type { Unit } from '../types';
+
+export const u22: Unit = {
+  id: 'b2-u22',
+  level: 'B2',
+  emoji: '📰',
+  title: 'Noticias y actualidad',
+  titlePt: 'Notícias',
+  goal: 'Entender titulares, contar una noticia y citar fuentes.',
+  lessons: [
+    lesson(
+      'b2-u22-l1',
+      'Titulares',
+      [
+        item('segundo', 'segundo o jornal…', 'según el periódico…', '"Segundo" también significa "según".', 'trampa'),
+        item('de-acordo-com', 'de acordo com', 'de acuerdo con', '', 'facil'),
+        item('aumentou', 'O preço aumentou.', 'El precio subió.', '', 'facil'),
+        item('caiu', 'O desemprego caiu.', 'El desempleo bajó.', '', 'facil'),
+        item('governo', 'o governo', 'el gobierno', '', 'facil'),
+        item('manchete', 'manchete', 'titular', '', 'cultura'),
+      ],
+      [
+        tip(
+          'trampa',
+          'Segundo = según',
+          '"Segundo a pesquisa…" = según la encuesta…\n"Segundo ele…" = según él…\n\nTambién: "de acordo com", "conforme".',
+          [ex('Segundo o IBGE, a inflação caiu.', 'Según el INEGI de Brasil, la inflación bajó.')],
+        ),
+        toEs('Segundo a pesquisa, o desemprego caiu.', ['Según la encuesta, el desempleo bajó.', 'La segunda encuesta dice que bajó el empleo.', 'Según la encuesta, el desempleo subió.']),
+        fill('O preço da gasolina ___ de novo.', 'El precio de la gasolina volvió a subir.', ['aumentou', 'caiu', 'aumento']),
+        toPt('De acuerdo con el gobierno…', ['De acordo com o governo…', 'De acuerdo com o governo…', 'Segundo de o governo…']),
+        match(['segundo', 'según'], ['manchete', 'titular'], ['caiu', 'bajó'], ['aumentou', 'subió']),
+        listen('A manchete de hoje fala sobre a economia.', 'El titular de hoy habla de la economía.', ['ontem', 'governo']),
+        speak('Segundo o jornal, os preços aumentaram este mês.', 'Según el periódico, los precios subieron este mes.'),
+      ],
+    ),
+    lesson(
+      'b2-u22-l2',
+      'La voz pasiva',
+      [
+        item('foi-aprovado', 'O projeto foi aprovado.', 'El proyecto fue aprobado.', '', 'gramatica'),
+        item('vende-se', 'Vende-se.', 'Se vende.', 'En carteles el pronombre va después: "aluga-se", "precisa-se".', 'gramatica'),
+        item('foi-anunciado', 'Foi anunciado ontem.', 'Se anunció ayer.', '', 'gramatica'),
+        item('lei', 'a nova lei', 'la nueva ley', '', 'facil'),
+        item('eleicoes', 'as eleições', 'las elecciones', '', 'sonido'),
+        item('greve', 'greve', 'huelga', '', 'cultura'),
+      ],
+      [
+        tip(
+          'gramatica',
+          'Pasiva: igual, pero más usada en noticias',
+          'ser + participio: "A lei foi aprovada."\nse + verbo (carteles): "Aluga-se apartamento.", "Precisa-se de vendedor."\n\nEn la plática diaria se prefiere "eles": "Aprovaram a lei."',
+          [ex('O metrô foi fechado por causa da greve.', 'Cerraron el metro por la huelga.')],
+        ),
+        toEs('Aluga-se.', ['Se renta.', 'Se aluza.', 'Se vende.']),
+        fill('A nova lei foi ___ pelo Congresso.', 'La nueva ley fue aprobada por el Congreso.', ['aprovada', 'aprovado', 'aprovou']),
+        toPt('Cerraron el metro por la huelga.', ['Fecharam o metrô por causa da greve.', 'Cerraram o metrô por causa da huelga.', 'Fecharam o metrô por causa de greve de.']),
+        match(['greve', 'huelga'], ['eleições', 'elecciones'], ['lei', 'ley'], ['aluga-se', 'se renta']),
+        listen('As eleições foram adiadas por uma semana.', 'Las elecciones se pospusieron una semana.', ['aprovadas', 'mês']),
+        build('El proyecto fue aprobado.', 'O projeto foi aprovado.', ['aprovou', 'é']),
+        speak('A greve foi anunciada ontem.', 'La huelga se anunció ayer.'),
+      ],
+    ),
+    lesson(
+      'b2-u22-l3',
+      'Contar una noticia',
+      [
+        item('voce-viu', 'Você viu que…?', '¿Viste que…?', '', 'cultura'),
+        item('parece-que', 'Parece que…', 'Parece que…', '', 'facil'),
+        item('dizem-que', 'Dizem que…', 'Dicen que…', '', 'facil'),
+        item('fiquei-sabendo', 'Fiquei sabendo que…', 'Me enteré de que…', '', 'cultura'),
+        item('fake-news', 'Isso é fake news.', 'Eso es falso.', '', 'cultura'),
+        item('fonte', 'Qual é a fonte?', '¿Cuál es la fuente?', '', 'facil'),
+      ],
+      [
+        tip(
+          'cultura',
+          'Ficar sabendo',
+          '"Fiquei sabendo" = me enteré. Súper común:\n\nVocê ficou sabendo da greve?\nFiquei sabendo agora!\n\nPara dudar: "Será? Qual é a fonte?"',
+        ),
+        toEs('Você ficou sabendo da notícia?', ['¿Te enteraste de la noticia?', '¿Te quedaste sabiendo la noticia?', '¿Supiste quedarte con la noticia?']),
+        toPt('Dicen que va a llover toda la semana.', ['Dizem que vai chover a semana toda.', 'Dicem que vai chover a semana toda.', 'Falam que vai a chover toda semana.']),
+        fill('Será? Qual é a ___?', '¿Será? ¿Cuál es la fuente?', ['fonte', 'fuente', 'fone']),
+        listen('Parece que a empresa vai contratar mais gente.', 'Parece que la empresa va a contratar a más gente.', ['demitir', 'dizem']),
+        build('Me enteré ayer.', 'Fiquei sabendo ontem.', ['soube', 'hoje']),
+        speak('Você viu que o dólar caiu?', '¿Viste que bajó el dólar?'),
+        type('Dicen que…', 'Dizem que…'),
+      ],
+    ),
+    lesson(
+      'b2-u22-m',
+      'Misión: el café de la mañana',
+      [],
+      [
+        dialogue(
+          'Noticias en la cocina de la oficina',
+          'Bruno lee las noticias en el celular mientras se sirve café.',
+          npc('Você ficou sabendo da greve do metrô?', '¿Te enteraste de la huelga del metro?'),
+          me(['Fiquei sabendo agora! Foi anunciada quando?', '¡Me acabo de enterar! ¿Cuándo se anunció?'], ['Fiquei sabendo agora! Foi anunciado amanhã.', '¡Me acabo de enterar! Se anunció mañana.', 'Algo anunciado no puede ser "amanhã".']),
+          npc('Ontem à noite. Dizem que vai durar três dias.', 'Anoche. Dicen que va a durar tres días.'),
+          me(['Será? Qual é a fonte?', '¿Será? ¿Cuál es la fuente?'], ['Será? Qual é a fuente?', '¿Será? ¿Cuál es la fuente?', 'Fuente es "fonte".']),
+          npc('Segundo o site do sindicato, sim.', 'Según la página del sindicato, sí.'),
+          me(['Então vou trabalhar de casa. Parece que vai ser um caos.', 'Entonces voy a trabajar desde casa. Parece que va a ser un caos.'], ['Então vou pegar o metrô amanhã.', 'Entonces voy a tomar el metro mañana.', '¡Hay huelga!']),
+          npc('Boa ideia. Eu também!', 'Buena idea. ¡Yo también!'),
+        ),
+        speak('Segundo o jornal, a greve foi anunciada ontem e vai durar três dias.', 'Según el periódico, la huelga se anunció ayer y va a durar tres días.'),
+      ],
+      true,
+    ),
+  ],
+};

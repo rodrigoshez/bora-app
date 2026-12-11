@@ -1,0 +1,113 @@
+import { build, dialogue, ex, fill, item, lesson, listen, match, me, npc, speak, tip, toEs, toPt, type } from '../dsl.ts';
+import type { Unit } from '../types';
+
+export const u24: Unit = {
+  id: 'b2-u24',
+  level: 'B2',
+  emoji: '🎭',
+  title: 'Cultura brasileña',
+  titlePt: 'Cultura brasileira',
+  goal: 'Platicar de fútbol, música, series y fiestas como un local.',
+  lessons: [
+    lesson(
+      'b2-u24-l1',
+      'Fútbol',
+      [
+        item('torcer', 'torcer para…', 'irle a… (un equipo)', '"Pra que time você torce?" = ¿a qué equipo le vas?', 'trampa'),
+        item('torcedor', 'torcedor', 'aficionado', '', 'cultura'),
+        item('time-do-coracao', 'time do coração', 'equipo de tus amores', '', 'cultura'),
+        item('golaco', 'Que golaço!', '¡Qué golazo!', '', 'facil'),
+        item('empate', 'empate', 'empate', '', 'facil'),
+        item('juiz', 'juiz', 'árbitro', '"Juiz" = juez y también árbitro.', 'trampa'),
+      ],
+      [
+        tip(
+          'trampa',
+          'Torcer = irle a un equipo',
+          '"Eu torço pro Corinthians" = le voy al Corinthians.\n"A torcida" = la afición.\n"Torcer" también es torcer (el tobillo), pero en fútbol significa apoyar.',
+          [ex('Pra que time você torce?', '¿A qué equipo le vas?')],
+        ),
+        toEs('Pra que time você torce?', ['¿A qué equipo le vas?', '¿Qué equipo te torció?', '¿En qué equipo juegas?']),
+        fill('Eu ___ pro Palmeiras.', 'Le voy al Palmeiras.', ['torço', 'torcedor', 'vou a']),
+        toPt('¡El árbitro se equivocó!', ['O juiz errou!', 'O árbitro se equivocou!', 'O juiz equivocou!']),
+        match(['torcer', 'irle a'], ['torcida', 'afición'], ['juiz', 'árbitro'], ['golaço', 'golazo']),
+        listen('Foi empate, mas que golaço no final!', 'Fue empate, ¡pero qué golazo al final!', ['vitória', 'juiz']),
+        type('el árbitro', 'o juiz', ['juiz']),
+        speak('O meu time do coração é o América.', 'El equipo de mis amores es el América.'),
+      ],
+    ),
+    lesson(
+      'b2-u24-l2',
+      'Música, novelas y series',
+      [
+        item('novela', 'novela', 'telenovela', '"Novela" en Brasil es telenovela; un libro es "romance".', 'trampa'),
+        item('romance', 'romance', 'novela (libro)', '¡Falso amigo!', 'trampa'),
+        item('maratonar', 'maratonar uma série', 'maratonear una serie', '', 'cultura'),
+        item('spoiler', 'Sem spoiler!', '¡Sin spoilers!', '', 'cultura'),
+        item('show', 'show', 'concierto', 'Un concierto es "show" (SHÔU).', 'trampa'),
+        item('mpb', 'MPB', 'música popular brasileña', 'Caetano, Gil, Marisa Monte… se pronuncia "ÊMI-PÊ-BÊ".', 'cultura'),
+      ],
+      [
+        tip(
+          'trampa',
+          'Novela, romance y show',
+          'novela = telenovela\nromance = novela (libro)\nshow = concierto\n\n"Li um romance ótimo" = leí una novela buenísima.',
+          [ex('Maratonei a série no fim de semana.', 'Maratoneé la serie el fin de semana.')],
+        ),
+        toEs('Estou lendo um romance brasileiro.', ['Estoy leyendo una novela brasileña.', 'Estoy viviendo un romance brasileño.', 'Estoy viendo una telenovela brasileña.']),
+        toPt('Fui a un concierto de MPB.', ['Fui a um show de MPB.', 'Fui a um concerto de MPB de.', 'Fui num concierto de MPB.']),
+        fill('Não me conta o final, sem ___!', '¡No me cuentes el final, sin spoilers!', ['spoiler', 'show', 'novela']),
+        match(['novela', 'telenovela'], ['romance', 'novela (libro)'], ['show', 'concierto'], ['maratonar', 'maratonear']),
+        listen('A minha avó assiste novela todo dia às nove.', 'Mi abuela ve la telenovela todos los días a las nueve.', ['série', 'oito']),
+        speak('Maratonei a série inteira no fim de semana!', '¡Maratoneé toda la serie el fin de semana!'),
+      ],
+    ),
+    lesson(
+      'b2-u24-l3',
+      'Fiestas y costumbres',
+      [
+        item('carnaval', 'Carnaval', 'Carnaval', 'Bloco de rua = comparsa callejera.', 'cultura'),
+        item('festa-junina', 'festa junina', 'fiesta de junio', 'Fiestas de San Juan: comida típica, baile y ropa de campo.', 'cultura'),
+        item('reveillon', 'Réveillon', 'Año Nuevo', 'Se viste de blanco y se saltan siete olas.', 'cultura'),
+        item('feriado', 'feriado', 'día festivo', '"Feriadão" = puente largo.', 'cultura'),
+        item('beijo', 'Um beijo!', '¡Un beso!', 'Se usa para despedirse, incluso por mensaje con conocidos.', 'cultura'),
+        item('chegar-atrasado', 'chegar atrasado', 'llegar tarde', 'En reuniones sociales, llegar un poco tarde es normal.', 'cultura'),
+      ],
+      [
+        tip(
+          'cultura',
+          'El calendario brasileño',
+          'Carnaval (febrero o marzo): bloques en la calle.\nFesta junina (junio): quentão, pamonha y forró.\nRéveillon: ropa blanca y siete olas en el mar.\nFeriadão: cuando un festivo cae en jueves o martes, se hace "ponte" (puente).',
+        ),
+        toEs('Vai ter feriadão na semana que vem!', ['¡La próxima semana hay puente!', '¡La próxima semana hay una fiesta grande!', '¡Ya pasó el puente!']),
+        fill('No Réveillon todo mundo se veste de ___.', 'En Año Nuevo todos se visten de blanco.', ['branco', 'blanco', 'preto']),
+        toPt('¿Vas a la fiesta de junio?', ['Você vai na festa junina?', 'Você vai na fiesta de junho?', 'Você vai à festa junha?']),
+        match(['feriado', 'día festivo'], ['Réveillon', 'Año Nuevo'], ['bloco', 'comparsa'], ['beijo', 'beso']),
+        listen('No Carnaval eu fui em três blocos de rua.', 'En Carnaval fui a tres comparsas callejeras.', ['quatro', 'festa']),
+        build('¡Un beso, nos vemos!', 'Um beijo, até mais!', ['beso', 'logo']),
+        speak('Esse ano eu quero passar o Réveillon na praia.', 'Este año quiero pasar Año Nuevo en la playa.'),
+      ],
+    ),
+    lesson(
+      'b2-u24-m',
+      'Misión: el partido',
+      [],
+      [
+        dialogue(
+          'Final del campeonato en un bar',
+          'Tus amigos te llevaron a ver la final. Todos traen camiseta de su equipo.',
+          npc('E aí, {name}, pra que time você torce?', '¿Y tú, {name}, a qué equipo le vas?'),
+          me(['No Brasil, eu torço pro São Paulo!', '¡En Brasil le voy al São Paulo!'], ['Eu torci o tornozelo.', 'Me torcí el tobillo.', 'Te preguntan a qué equipo le vas.']),
+          npc('Boa! Hoje vai ser difícil… Olha! Que golaço!', '¡Bien! Hoy va a estar difícil… ¡Mira! ¡Qué golazo!'),
+          me(['Nossa! Mas o juiz não marcou impedimento?', '¡No manches! ¿Pero el árbitro no marcó fuera de lugar?'], ['Nossa! Sem spoiler!', '¡No manches! ¡Sin spoilers!', 'Lo estás viendo en vivo.']),
+          npc('Não, valeu o gol! E depois do jogo vai ter show de samba aqui.', '¡No, sí contó el gol! Y después del partido va a haber concierto de samba aquí.'),
+          me(['Que legal! Adoro samba e MPB.', '¡Qué padre! Me encanta la samba y la MPB.'], ['Que legal! Adoro romance.', '¡Qué padre! Me encanta el romance.', '"Show" aquí es concierto.']),
+          npc('Fim de jogo! Campeões!', '¡Fin del partido! ¡Campeones!'),
+          me(['Que jogo! Valeu o convite, galera!', '¡Qué partidazo! ¡Gracias por invitarme, banda!'], ['Que pena, foi empate.', 'Qué lástima, fue empate.', '¡Ganaron!']),
+        ),
+        speak('Eu torço pro São Paulo. Que golaço no final!', 'Le voy al São Paulo. ¡Qué golazo al final!'),
+      ],
+      true,
+    ),
+  ],
+};

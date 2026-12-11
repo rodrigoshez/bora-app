@@ -19,6 +19,12 @@ import { u18 } from './b1/u18-time-tech.ts';
 import { u19 } from './b1/u19-planos.ts';
 import { u20 } from './b1/u20-imprevistos.ts';
 import { u21 } from './b1/u21-papo.ts';
+import { u22 } from './b2/u22-noticias.ts';
+import { u23 } from './b2/u23-negociacao.ts';
+import { u24 } from './b2/u24-cultura.ts';
+import { u25 } from './b2/u25-escrita.ts';
+import { u26 } from './b2/u26-matizes.ts';
+import { u27 } from './b2/u27-debate.ts';
 import { pronunciation } from './pronunciation.ts';
 import type { Item, Lesson, Unit } from './types';
 
@@ -29,12 +35,12 @@ export const units: Unit[] = [
   u10, u11, u12, u13, u14, u15,
   // B1
   u16, u17, u18, u19, u20, u21,
+  // B2
+  u22, u23, u24, u25, u26, u27,
 ];
 
 /** Próximas unidades, para que veas hacia dónde vas. */
-export const upcoming: { emoji: string; title: string; titlePt: string }[] = [
-  { emoji: '🚀', title: 'B2 · Muy pronto', titlePt: 'Em breve' },
-];
+export const upcoming: { emoji: string; title: string; titlePt: string }[] = [];
 
 export const lessons: Lesson[] = units.flatMap((u) => u.lessons);
 
@@ -73,7 +79,7 @@ export const levelInfo: Record<Level, { emoji: string; name: string; can: string
   A1: { emoji: '🌱', name: 'Básico', can: 'Presentarte, pedir en un café y contar tu día.' },
   A2: { emoji: '🌿', name: 'Elemental', can: 'Comprar, viajar, ir al médico y escribir correos.' },
   B1: { emoji: '🌳', name: 'Intermedio', can: 'Hacer una entrevista, opinar y trabajar en un equipo brasileño.' },
-  B2: { emoji: '🚀', name: 'Intermedio alto', can: 'Muy pronto.' },
+  B2: { emoji: '🚀', name: 'Intermedio alto', can: 'Negociar, presentar, escribir formal y debatir con matices.' },
 };
 
 /** Niveles que tienen contenido, en orden. */

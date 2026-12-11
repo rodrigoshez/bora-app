@@ -1,0 +1,111 @@
+import { build, dialogue, ex, fill, item, lesson, listen, match, me, npc, speak, tip, toEs, toPt, type } from '../dsl.ts';
+import type { Unit } from '../types';
+
+export const u25: Unit = {
+  id: 'b2-u25',
+  level: 'B2',
+  emoji: '✍️',
+  title: 'Escribir formal',
+  titlePt: 'Escrita formal',
+  goal: 'Escribir correos y textos formales con conectores y el infinitivo personal.',
+  lessons: [
+    lesson(
+      'b2-u25-l1',
+      'Conectores formales',
+      [
+        item('no-entanto', 'No entanto,', 'Sin embargo,', '', 'facil'),
+        item('portanto', 'Portanto,', 'Por lo tanto,', '', 'facil'),
+        item('alem-de', 'Além de…', 'Además de…', '', 'facil'),
+        item('ou-seja-formal', 'isto é', 'es decir', '', 'facil'),
+        item('dessa-forma', 'Dessa forma,', 'De esta manera,', '', 'facil'),
+        item('cabe-ressaltar', 'Cabe ressaltar que…', 'Cabe destacar que…', '', 'cultura'),
+      ],
+      [
+        tip(
+          'gramatica',
+          'Conectores para escribir',
+          'Contraste: no entanto, contudo, porém (= sin embargo)\nConsecuencia: portanto, dessa forma\nAdición: além disso, ademais\nAclarar: isto é, ou seja\n\n"O projeto atrasou. No entanto, o orçamento foi mantido."',
+        ),
+        toEs('O prazo é curto. No entanto, vamos entregar.', ['El plazo es corto. Sin embargo, vamos a entregar.', 'El plazo es corto. Mientras tanto, vamos a entregar.', 'El plazo es corto. Por lo tanto, no vamos a entregar.']),
+        fill('Os custos subiram; ___, o preço vai aumentar.', 'Los costos subieron; por lo tanto, el precio va a subir.', ['portanto', 'no entanto', 'porém']),
+        toPt('Cabe destacar que el equipo trabajó mucho.', ['Cabe ressaltar que a equipe trabalhou muito.', 'Cabe destacar que o equipo trabalhou muito.', 'Cabe ressaltar que a equipe trabalha muito de.']),
+        match(['no entanto', 'sin embargo'], ['portanto', 'por lo tanto'], ['isto é', 'es decir'], ['dessa forma', 'de esta manera']),
+        listen('Além de reduzir custos, a mudança melhora a qualidade.', 'Además de reducir costos, el cambio mejora la calidad.', ['portanto', 'aumentar']),
+        speak('O projeto atrasou. No entanto, o orçamento foi mantido.', 'El proyecto se retrasó. Sin embargo, se mantuvo el presupuesto.'),
+      ],
+    ),
+    lesson(
+      'b2-u25-l2',
+      'El infinitivo personal',
+      [
+        item('para-eles-fazerem', 'para eles fazerem', 'para que ellos hagan', 'El infinitivo lleva persona: ¡no existe en español!', 'gramatica'),
+        item('para-nos-sabermos', 'para sabermos', 'para que sepamos', '', 'gramatica'),
+        item('antes-de-voces', 'antes de vocês saírem', 'antes de que ustedes salgan', '', 'gramatica'),
+        item('e-importante', 'É importante vocês lerem.', 'Es importante que lean.', '', 'gramatica'),
+        item('apos', 'após', 'después de', 'Formal de "depois de".', 'facil'),
+        item('a-fim-de', 'a fim de', 'con el fin de', '', 'facil'),
+      ],
+      [
+        tip(
+          'gramatica',
+          'Infinitivo personal: lo nuevo de B2',
+          'En portugués el infinitivo puede llevar terminación:\n\n(eu) fazer · (você) fazer · (nós) fazermos · (vocês/eles) fazerem\n\nSe usa donde en español pondrías "que + subjuntivo":\n"Mandei o arquivo para vocês revisarem." = Mandé el archivo para que lo revisen.',
+          [ex('Antes de sairmos, vamos alinhar.', 'Antes de que salgamos, pongámonos de acuerdo.')],
+        ),
+        toEs('Mandei o relatório para vocês revisarem.', ['Mandé el informe para que lo revisen.', 'Mandé el informe para revisarlo yo.', 'Ustedes me mandaron el informe a revisar.']),
+        fill('É importante vocês ___ o contrato.', 'Es importante que lean el contrato.', ['lerem', 'ler', 'leiam de']),
+        fill('Antes de ___, vamos revisar tudo.', 'Antes de que salgamos, revisemos todo.', ['sairmos', 'sair nós', 'saímos']),
+        toPt('Con el fin de reducir costos…', ['A fim de reduzir custos…', 'Com o fim de reduzir custos de…', 'A fim de reducir custos…']),
+        listen('Após a reunião, mandei os dados para eles analisarem.', 'Después de la junta, les mandé los datos para que los analicen.', ['antes', 'analisar']),
+        build('Para que sepamos el resultado.', 'Para sabermos o resultado.', ['saber', 'sabemos']),
+        speak('Mandei o arquivo para vocês revisarem até sexta.', 'Les mandé el archivo para que lo revisen antes del viernes.'),
+      ],
+    ),
+    lesson(
+      'b2-u25-l3',
+      'Correos formales',
+      [
+        item('venho-por-meio', 'Venho por meio deste…', 'Por medio de la presente…', 'Muy formal; para cartas oficiales.', 'cultura'),
+        item('solicitar', 'Gostaria de solicitar…', 'Quisiera solicitar…', '', 'facil'),
+        item('conforme-combinado', 'Conforme combinado,', 'Según lo acordado,', '', 'cultura'),
+        item('peco-desculpas', 'Peço desculpas pelo transtorno.', 'Disculpe las molestias.', '', 'cultura'),
+        item('agradeco-desde-ja', 'Agradeço desde já.', 'De antemano, gracias.', '', 'cultura'),
+        item('cordialmente', 'Cordialmente,', 'Cordialmente,', '', 'facil'),
+      ],
+      [
+        tip(
+          'cultura',
+          'Un correo formal',
+          'Prezada Sra. Lima,\n\nConforme combinado, segue em anexo a proposta revisada.\nPeço desculpas pelo atraso e fico à disposição para esclarecer qualquer dúvida.\n\nAgradeço desde já.\nCordialmente,\n{name}',
+        ),
+        toEs('Conforme combinado, segue a proposta.', ['Según lo acordado, adjunto la propuesta.', 'Como combinamos colores, sigue la propuesta.', 'Conforme a la combinación, la propuesta sigue.']),
+        toPt('Disculpe las molestias.', ['Peço desculpas pelo transtorno.', 'Desculpe as moléstias.', 'Peço desculpa pelas molestias.'], '"Moléstia" en portugués es enfermedad.'),
+        fill('Gostaria de ___ uma reunião com a diretoria.', 'Quisiera solicitar una junta con la dirección.', ['solicitar', 'solicito', 'pedir de']),
+        match(['conforme combinado', 'según lo acordado'], ['agradeço desde já', 'de antemano, gracias'], ['transtorno', 'molestia'], ['cordialmente', 'cordialmente']),
+        type('De antemano, gracias.', 'Agradeço desde já.'),
+        speak('Conforme combinado, segue em anexo a proposta. Agradeço desde já.', 'Según lo acordado, adjunto la propuesta. De antemano, gracias.'),
+      ],
+    ),
+    lesson(
+      'b2-u25-m',
+      'Misión: el correo difícil',
+      [],
+      [
+        dialogue(
+          'Revisando un correo con tu jefa',
+          'Tienes que avisarle a un cliente que el proyecto se retrasa. Tu jefa, Cláudia, revisa tu borrador contigo.',
+          npc('Como você vai começar o e-mail?', '¿Cómo vas a empezar el correo?'),
+          me(['"Prezado Sr. Costa, conforme combinado, envio uma atualização do projeto."', '"Estimado Sr. Costa, según lo acordado, le envío una actualización del proyecto."'], ['"E aí, Costa, beleza?"', '"¿Qué onda, Costa, todo bien?"', 'Demasiado informal para un cliente.']),
+          npc('Ótimo. E como você explica o atraso?', 'Muy bien. ¿Y cómo explicas el retraso?'),
+          me(['"Houve um problema técnico. No entanto, a nova data é dia 20."', '"Hubo un problema técnico. Sin embargo, la nueva fecha es el día 20."'], ['"Houve um problema técnico. Portanto, tudo está ótimo."', '"Hubo un problema técnico. Por lo tanto, todo está excelente."', '"Portanto" no tiene lógica aquí; usa "no entanto".']),
+          npc('E o que você pede pra ele?', '¿Y qué le pides?'),
+          me(['"Gostaria de marcar uma reunião para vocês validarem o novo cronograma."', '"Quisiera agendar una junta para que validen el nuevo calendario."'], ['"Gostaria de marcar uma reunião para vocês validar."', '"Quisiera una junta para validar."', 'Con "vocês" va "validarem".']),
+          npc('Perfeito! E para fechar?', '¡Perfecto! ¿Y para cerrar?'),
+          me(['"Peço desculpas pelo transtorno e agradeço desde já. Cordialmente."', '"Disculpe las molestias y de antemano, gracias. Cordialmente."'], ['"Desculpe as moléstias. Abs!"', '"Perdone las enfermedades. ¡Abrazos!"', '"Moléstia" es enfermedad.']),
+        ),
+        speak('Peço desculpas pelo transtorno. No entanto, a nova data já está confirmada.', 'Disculpe las molestias. Sin embargo, la nueva fecha ya está confirmada.'),
+      ],
+      true,
+    ),
+  ],
+};
